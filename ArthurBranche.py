@@ -44,4 +44,19 @@ def check_dead(grid):
     else:
         return False
 
+#Once someone is sick, he dies or recovers
+import random 
+
+mortality_rate = read_mortality_rate
+def destiny(grid, mortality_rate):
+    for row in grid:
+        for element in row:
+            if element == 'x':
+                if random.random() < mortality_rate/100:
+                    element = ' '
+                else:
+                    element = '~'
+    return grid
+
+
 
