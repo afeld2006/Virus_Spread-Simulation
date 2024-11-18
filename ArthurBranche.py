@@ -31,3 +31,17 @@ def run_simulation(grid):
                 count_alive += 1
     return count_alive
 
+
+#check dead
+def check_dead(grid):
+    count_dead = 0
+    for row in grid:
+        for element in row:
+            if element == 'd':
+                count_dead += 1
+    if count_dead == 2500:
+        return True
+    else:
+        return False
+
+
