@@ -12,19 +12,19 @@ def create_grid():
             
     return grid
 
-# print(create_grid())
-
-#One person is contaminated in the string
+#One person is randmoly contaminated in the string
 def random_contamination(grid):
     x = rd.randint(0, len(grid))
     y = rd.randint(0, len(grid))
     grid[x][y] = 'x'
     return grid
 
-print
+#Create the initial grid
+def init_grid():
+    grid = random_contamination(create_grid())
+    return grid 
 
-
-
+#Grid to string
 def grid_to_string(grid):
     grid_display = ''
     for row in grid:
@@ -33,6 +33,3 @@ def grid_to_string(grid):
             grid_display = grid_display + tile
         grid_display = grid_display +'\n'
     return grid_display
-
-print(grid_to_string(create_grid()))
-
