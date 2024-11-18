@@ -14,8 +14,8 @@ def create_grid():
 
 #One person is randmoly contaminated in the string
 def random_contamination(grid):
-    x = rd.randint(0, len(grid))
-    y = rd.randint(0, len(grid))
+    x = rd.randint(0, len(grid)-1)
+    y = rd.randint(0, len(grid)-1)
     grid[x][y] = 'x'
     return grid
 
@@ -34,8 +34,17 @@ def grid_to_string(grid):
         grid_display = grid_display +'\n'
     return grid_display
 
-
-
+#Find the contaminated people
+def find_contaminated_people(grid):
+    contaminated_people = []
+    for row in range (0, len(grid)):
+        for element in range (0, len(grid[0])):
+            if grid[row][element] == 'x':
+                contaminated_people_coordinates = row, element
+                contaminated_people.append(contaminated_people_coordinates)
+    return contaminated_people
+    
+print(find_contaminated_people(init_grid()))
 #Feature 2
 
 #Ask the user for the input of the mortality rate 
