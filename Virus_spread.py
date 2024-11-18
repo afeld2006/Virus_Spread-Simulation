@@ -68,10 +68,10 @@ def contaminate_people(grid, contamination_rate):
 
 def multiple_contamination(contamination_rate):
     grid = init_grid()   
-    for i in range (0, 2):
+    for i in range (0, 5):
         grid = contaminate_people(grid, contamination_rate)
     return grid
-print(grid_to_string(multiple_contamination(100)))
+print(grid_to_string(multiple_contamination(50)))
 
 #Feature 2
 
