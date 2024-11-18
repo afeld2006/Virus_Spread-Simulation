@@ -21,3 +21,13 @@ show_grid_in_tkinter()
 #contamination spread function
 
 
+
+#check alive function 
+def run_simulation(grid):
+    count_alive = 0
+    for row in grid:
+        for element in row:
+            if element == 'x' or element == 'o':
+                count_alive += 1
+    return count_alive
+
