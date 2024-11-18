@@ -1,7 +1,18 @@
 # 🦠 VIRUS SPREAD SIMULATION 🦠
 
-## DESCTRIPTION
+## DESCRIPTION
+```
+For the second coding week, our group has chosen to modelize a virus spread. Our aim is for the user to input some factors, like the spread rate of the epidemic, the mortality rate of the virus, 
+
+```
 
 ## GROUP MEMBERS
+
+Our team is composed of:
+- **Simon FIEHL**
+- **Solal BOUTIN**
+- **Lucile MEHU**
+- **Arthur FELD**
+- **Elise DECKER**
 
 ## 
