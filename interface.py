@@ -1,3 +1,6 @@
+from Virus_spread import *
+import tkinter as tk
+
 #run the game in a tkinter window
 def show_grid_in_tkinter():
     grid = init_grid()
