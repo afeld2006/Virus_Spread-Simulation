@@ -16,6 +16,8 @@ def create_grid():
 def random_contamination(grid):
     x = rd.randint(0, len(grid)-1)
     y = rd.randint(0, len(grid)-1)
+    x = rd.randint(0, len(grid)-1)
+    y = rd.randint(0, len(grid)-1)
     grid[x][y] = 'x'
     return grid
 
@@ -29,6 +31,7 @@ def grid_to_string(grid):
     grid_display = ''
     for row in grid:
         for element in row:
+            tile = ' ' + str(element)
             tile = ' ' + str(element)
             grid_display = grid_display + tile
         grid_display = grid_display +'\n'
