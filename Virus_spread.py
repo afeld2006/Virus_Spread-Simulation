@@ -44,7 +44,8 @@ def find_contaminated_people(grid):
                 contaminated_people.append(contaminated_people_coordinates)
     return contaminated_people
     
-print(find_contaminated_people(init_grid()))
+
+
 #Feature 2
 
 #Ask the user for the input of the mortality rate 
