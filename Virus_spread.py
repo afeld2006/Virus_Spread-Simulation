@@ -106,3 +106,40 @@ def read_mortality_time():
             return int(mortality_time)
         else: 
             print("Invalid entry, please enter a new number")
+
+
+#check alive function 
+def run_simulation(grid):
+    count_alive = 0
+    for row in grid:
+        for element in row:
+            if element == 'x' or element == 'o':
+                count_alive += 1
+    return count_alive
+
+
+#check dead
+def check_dead(grid):
+    count_dead = 0
+    for row in grid:
+        for element in row:
+            if element == 'd':
+                count_dead += 1
+    if count_dead == 2500:
+        return True
+    else:
+        return False
+
+#Once someone is sick, he dies or recovers
+import random 
+
+mortality_rate = read_mortality_rate
+def destiny(grid, mortality_rate):
+    for row in grid:
+        for element in row:
+            if element == 'x':
+                if random.random() < mortality_rate/100:
+                    element = ' '
+                else:
+                    element = '~'
+    return grid
