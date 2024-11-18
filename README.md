@@ -10,7 +10,7 @@ For the second coding week, our group has chosen to modelize a virus spread. Our
 
 Our team is composed of:
 - **Simon FIEHL**
-- **Solal BOUTIN**
+- **Solal BOUTIN KOSOWSKI**
 - **Lucile MEHU**
 - **Arthur FELD**
 - **Elise DECKER**
