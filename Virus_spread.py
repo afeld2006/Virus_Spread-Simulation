@@ -14,8 +14,8 @@ def create_grid():
 
 #One person is randmoly contaminated in the string
 def random_contamination(grid):
-    x = rd.randint(0, len(grid))
-    y = rd.randint(0, len(grid))
+    x = rd.randint(0, len(grid)-1)
+    y = rd.randint(0, len(grid)-1)
     grid[x][y] = 'x'
     return grid
 
@@ -29,12 +29,46 @@ def grid_to_string(grid):
     grid_display = ''
     for row in grid:
         for element in row:
-            tile = ' ' + element
+            tile = ' ' + str(element)
             grid_display = grid_display + tile
         grid_display = grid_display +'\n'
     return grid_display
 
+#Find the contaminated people
+def find_contaminated_people(grid):
+    contaminated_people = []
+    for row in range (0, len(grid)):
+        for element in range (0, len(grid[0])):
+            if grid[row][element] == 'x':
+                contaminated_people_coordinates = row, element
+                contaminated_people.append(contaminated_people_coordinates)
+    return contaminated_people
 
+# #Contaminate people
+def contaminate_people(grid, contamination_rate):
+    list_contaminated = find_contaminated_people(grid)  # Get the contaminated people once
+    for x, y in list_contaminated:  # Loop through all contaminated people
+        if x - 1 >= 0 and grid[x-1][y] != '~' and grid[x-1][y] != ' ':  # Check the cell above
+            if rd.uniform(0, 100) <= contamination_rate:
+                grid[x-1][y] = 'x'
+        if y - 1 >= 0 and grid[x][y-1] != '~' and grid[x][y-1] != ' ':  # Check the cell to the left
+            if rd.uniform(0, 100) <= contamination_rate:
+                grid[x][y-1] = 'x'
+        if x + 1 < len(grid) and grid[x+1][y] != '~' and grid[x+1][y] != ' ':  # Check the cell below
+            if rd.uniform(0, 100) <= contamination_rate:
+                grid[x+1][y] = 'x'
+        if y + 1 < len(grid[0]) and grid[x][y+1] != '~' and grid[x][y+1] != ' ':  # Check the cell to the right
+            if rd.uniform(0, 100) <= contamination_rate:
+                grid[x][y+1] = 'x'
+    return grid
+
+
+def multiple_contamination(contamination_rate):
+    grid = init_grid()   
+    for i in range (0, 2):
+        grid = contaminate_people(grid, contamination_rate)
+    return grid
+print(grid_to_string(multiple_contamination(100)))
 
 #Feature 2
 
