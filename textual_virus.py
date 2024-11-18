@@ -10,7 +10,7 @@ def read_mortality_rate():
         except ValueError:
                 print("Invalid entry, please enter a new number")
 
-
+print(read_mortality_rate())
 
 #Ask the user for the input of the contamination rate 
 def read_contamination_rate():
