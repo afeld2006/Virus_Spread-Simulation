@@ -9,13 +9,12 @@ def create_grid():
         for j in range (0,50):
             row.append('o')
         grid.append(row)
-            
     return grid
 
 #One person is randmoly contaminated in the string
 def random_contamination(grid):
-    x = rd.randint(0, len(grid))
-    y = rd.randint(0, len(grid))
+    x = rd.randint(0, len(grid)-1)
+    y = rd.randint(0, len(grid[0])-1)
     grid[x][y] = 'x'
     return grid
 
@@ -69,3 +68,15 @@ def read_mortality_time():
             return int(mortality_time)
         else: 
             print("Invalid entry, please enter a new number")
+
+def find_coordinates_of_contaminated_people(grid):
+    contaminated_people = []
+    for row_nb in range(0,len(grid)):
+        for column_number in range (0,len(grid[0])):
+            if grid[row_nb][column_number] == 'x':
+                coordinates_contaminated_person = row_nb, column_number
+                contaminated_people.append(coordinates_contaminated_person)
+    return contaminated_people
+    
+print(find_coordinates_of_contaminated_people(init_grid()))
+
