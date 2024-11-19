@@ -171,13 +171,13 @@ def final_simulation():
         if check_dead(grid) == True:
             print("The virus killed everyone! RIP")
             break
+        grid = contaminate_people(grid,contamination_rate)
+        print(grid_to_string(grid))
         if check_there_is_one_sick(grid) != True:
             print("No one is sick! The simulation is over!")
             break
-        grid = contaminate_people(grid,contamination_rate)
-        print(grid_to_string(grid))
         destiny_grid = create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate)
-        time.sleep(1) # We allow time (1 second) for the audience to observe the progression of the pandemic's contamination.
+        time.sleep(0.1) # We allow time (1 second) for the audience to observe the progression of the pandemic's contamination.
         for row_nb in range (0,len(grid)):
             for column_nb in range (0,len(grid[0])):
                 if destiny_grid[row_nb][column_nb] == time_period:
