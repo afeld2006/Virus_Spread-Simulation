@@ -186,7 +186,7 @@ def display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, 
                 if cell == 'x':
                     canvas.create_text((x1 + x2) / 2, (y1 + y2) / 2, text="🦠", font=("Arial", int(cell_size / 1.1)))
                 elif cell == ' ':
-                    canvas.create_text((x1 + x2) / 2, (y1 + y2) / 2, text="💀", font=("Arial", int(cell_size / 1.1)))
+                    canvas.create_text((x1 + x2) / 2, (y1 + y2) / 2, text=" ", font=("Arial", int(cell_size / 1.1)))
                 elif cell == '~':
                     canvas.create_text((x1 + x2) / 2, (y1 + y2) / 2, text="😊", font=("Arial", int(cell_size / 1.1)))
                 else:
@@ -211,7 +211,7 @@ def display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, 
         canvas.create_text(canvas_width // 2, canvas_height // 4, text=message, font=("Arial", 16), fill="black")
         canvas.create_text(canvas_width // 2, canvas_height // 2, text="\n".join(stats), font=("Arial", 12), fill="black")
         canvas.create_text(canvas_width // 2, 3 * canvas_height // 4, text=f"The simulation stopped after {time_period} hours.", font=("Arial", 14), fill="black")
-
+        
 
     update_grid()  # Start the update loop
     root.mainloop()
