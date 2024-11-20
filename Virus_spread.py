@@ -143,3 +143,4 @@ def destiny(grid, mortality_rate):
                 else:
                     element = '~'
     return grid
+#simon
