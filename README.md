@@ -25,14 +25,14 @@ This simulation asks the user for inputs such as:
 Once the user has entered the data, our program will modelize a pandemic that follows it. Different modes can be chosen to visualize the pandemic, like the **colors** mode or the **emoji** mode.
 
 ##### 1. Colors mode
--  : healthy people
-- 🦠 : sick people 
-- 😊 : recovered people
-- $~~~~$ : dead people
+- `🟢` : healthy people
+- `🔴` : sick people 
+- `🔵` : recovered people
+- `  ` : dead people
 
 ##### 2. Emoji mode
-- 👤 : healthy people
-- 🦠 : sick people 
-- 😊 : recovered people
-- $~~~~$ : dead people
+- `👤` : healthy people
+- `🦠` : sick people 
+- `😊` : recovered people
+- `  ` : dead people
 
