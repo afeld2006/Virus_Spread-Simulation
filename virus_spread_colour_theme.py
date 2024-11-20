@@ -1,3 +1,5 @@
+#Colormode
+
 import random as rd
 import time
 import tkinter as tk
