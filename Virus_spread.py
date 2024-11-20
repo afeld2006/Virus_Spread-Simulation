@@ -33,6 +33,7 @@ def init_grid():
     grid = random_contamination(create_grid())
     return grid 
 
+
 #Grid to string
 def grid_to_string(grid):
     grid_display = ''
