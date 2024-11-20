@@ -140,6 +140,35 @@ def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortali
     return destiny_grid
 
 
+# Final statistics function
+def final_stats(grid):
+    nb_dead = sum(row.count(' ') for row in grid)
+    nb_healed = sum(row.count('~') for row in grid)
+    nb_never_sick = sum(row.count('o') for row in grid)
+    nb_infected = nb_healed + nb_dead
+
+
+    stats = []
+    if nb_infected != len(grid) * len(grid[0]):
+        stats.append(f"The total number of people who have been infected is: {nb_infected}")
+    else:
+        stats.append("Everyone was infected.")
+    if nb_healed != 0:
+        stats.append(f"The total number of people who have been healed is: {nb_healed}")
+    else:
+        stats.append("No one was healed.")
+    if nb_dead == len(grid) * len(grid[0]):
+        stats.append("Everyone died.")
+    elif nb_dead != 0:
+        stats.append(f"The total number of people who have died due to the disease is: {nb_dead}")
+    else:
+        stats.append("No one died.")
+    if nb_never_sick != 0:
+        stats.append(f"{nb_never_sick} people have never been contaminated.")
+    else:
+        stats.append("Everyone has been contaminated.")
+    return stats
+
 # Display the grid with dynamic updates
 def display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, mortality_time):
     root = tk.Tk()
@@ -160,7 +189,7 @@ def display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, 
 
 
     # Define update delay and tracking variables
-    update_delay = 300  # milliseconds
+    update_delay = 100  # milliseconds
     time_period = 0
     destiny_grid = create_empty_grid()
 
@@ -201,16 +230,23 @@ def display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, 
 
         # Check end conditions
         if check_dead(grid):
-            print("The virus killed everyone! RIP")
+            display_end_message("The virus killed everyone! RIP", final_stats(grid), time_period)
             return
         if not check_there_is_one_sick(grid):
-            print("No one is sick! The simulation is over!")
+            display_end_message("No one is sick! The simulation is over!", final_stats(grid), time_period)
             return
 
 
         # Increment time period and schedule next update
         time_period += 1
         root.after(update_delay, update_grid)
+
+
+    def display_end_message(message, stats, time_period):
+        canvas.delete("all")
+        canvas.create_text(canvas_width // 2, canvas_height // 4, text=message, font=("Arial", 16), fill="black")
+        canvas.create_text(canvas_width // 2, canvas_height // 2, text="\n".join(stats), font=("Arial", 12), fill="black")
+        canvas.create_text(canvas_width // 2, 3 * canvas_height // 4, text=f"The simulation stopped after {time_period} hours.", font=("Arial", 14), fill="black")
 
 
     update_grid()  # Start the update loop
@@ -220,9 +256,9 @@ def display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, 
 # Final simulation function
 def final_simulation():
     grid = init_grid()
-    mortality_rate = read_mortality_rate()
-    contamination_rate = read_contamination_rate()
-    mortality_time = read_mortality_time()
+    mortality_rate = float(input("Enter the mortality rate of the virus (a number between 1 and 100): "))
+    contamination_rate = float(input("Enter the contamination rate of the virus (a number between 1 and 100): "))
+    mortality_time = int(input("Enter the mortality time of the virus (a number between 1 and 100): "))
 
 
     display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, mortality_time)
@@ -230,10 +266,3 @@ def final_simulation():
 
 # Run the simulation
 final_simulation()
-
-
-
-
-
-
-
