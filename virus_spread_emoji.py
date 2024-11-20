@@ -1,7 +1,7 @@
 
 import random as rd
 import tkinter as tk
-
+from inputs import *
 
 # Create a grid of 1500 healthy people
 def create_grid():
@@ -26,105 +26,119 @@ def create_empty_grid():
 
 # One person is randomly contaminated
 def random_contamination(grid):
-    x = rd.randint(0, len(grid) - 1)
-    y = rd.randint(0, len(grid[0]) - 1)
+    x = rd.randint(0, len(grid) - 1)        # len(grid) - 1 is the biggest index possible
+    y = rd.randint(0, len(grid[0]) - 1)     # len(grid)[0] - 1 is the biggest index possible
     grid[x][y] = 'x'
     return grid
-
 
 # Create the initial grid
 def init_grid():
     grid = random_contamination(create_grid())
     return grid
 
-
 # Find the contaminated people
 def find_contaminated_people(grid):
     contaminated_people = []
-    for row in range(len(grid)):
-        for element in range(len(grid[0])):
+    for row in range(0, len(grid)):
+        for element in range(0, len(grid[0])):
             if grid[row][element] == 'x':
                 contaminated_people_coordinates = (row, element)
                 contaminated_people.append(contaminated_people_coordinates)
     return contaminated_people
 
-
 # Contaminate people
 def contaminate_people(grid, contamination_rate):
     list_contaminated = find_contaminated_people(grid)  # Get the contaminated people once
+    # above = grid[x-1][y]
+    # left = grid[x][y-1]
+    # right = grid[x][y+1]
+    # under = grid[x+1][y]
     for x, y in list_contaminated:  # Loop through all contaminated people
-        if x - 1 >= 0 and grid[x-1][y] != '~' and grid[x-1][y] != ' ':
-            if rd.uniform(0, 100) <= contamination_rate:
-                grid[x-1][y] = 'x'
-        if y - 1 >= 0 and grid[x][y-1] != '~' and grid[x][y-1] != ' ':
-            if rd.uniform(0, 100) <= contamination_rate:
-                grid[x][y-1] = 'x'
-        if x + 1 < len(grid) and grid[x+1][y] != '~' and grid[x+1][y] != ' ':
-            if rd.uniform(0, 100) <= contamination_rate:
-                grid[x+1][y] = 'x'
-        if y + 1 < len(grid[0]) and grid[x][y+1] != '~' and grid[x][y+1] != ' ':
-            if rd.uniform(0, 100) <= contamination_rate:
-                grid[x][y+1] = 'x'
+        if x - 1 >= 0 and grid[x-1][y] != '~' and grid[x-1][y] != ' ':      # verify that the box above is in the grid and can be contaminated (not dead or healed)
+            if rd.uniform(0, 100) <= contamination_rate:    #probability of being contaminated
+                grid[x-1][y] = 'x'  # contaminate him
+        if y - 1 >= 0 and grid[x][y-1] != '~' and grid[x][y-1] != ' ':  # verify that the box on the left is in the grid and can be contaminated (not dead or healed)
+            if rd.uniform(0, 100) <= contamination_rate:    #probability of being contaminated
+                grid[x][y-1] = 'x'  # contaminate him
+        if x + 1 < len(grid) and grid[x+1][y] != '~' and grid[x+1][y] != ' ':   # verify that the box under is in the grid and can be contaminated (not dead or healed)
+            if rd.uniform(0, 100) <= contamination_rate:    #probability of being contaminated
+                grid[x+1][y] = 'x'  # contaminate him
+        if y + 1 < len(grid[0]) and grid[x][y+1] != '~' and grid[x][y+1] != ' ':    # verify that the box on the right is in the grid and can be contaminated (not dead or healed)
+            if rd.uniform(0, 100) <= contamination_rate:    #probability of being contaminated
+                grid[x][y+1] = 'x'      # contaminate him
     return grid
-
 
 # Check if there's at least one sick person
 def check_there_is_one_sick(grid):
-    return any('x' in row for row in grid)
-
+    count_sick = 0
+    for row in grid:
+        for element in row:  #go through every element in the grid 
+            if element == 'x':
+                count_sick += 1
+    return count_sick > 0   # True or False 
 
 # Check if the whole population is dead
 def check_dead(grid):
-    return all(cell == ' ' for row in grid for cell in row)
-
+    count_dead = 0
+    for row in grid:
+        for element in row:
+            if element == ' ':
+                count_dead += 1
+    return count_dead == len(grid) * len(grid[0])       # number of elements in the grid
 
 # Decide whether a person dies or heals
 def destiny(x, y, grid, mortality_rate):
-    return rd.uniform(0, 100) < mortality_rate
-
+    if grid[x][y] == 'x':
+        return rd.uniform(0, 100) < mortality_rate  # True if they die, False if they heal
 
 # Create a destiny grid
 def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate):
     time_of_death = time_period + mortality_time
-    time_of_heal = -(time_period + mortality_time)
-    for row_nb in range(len(destiny_grid)):
-        for column_nb in range(len(destiny_grid[0])):
+    time_of_heal = -(time_period + mortality_time)      # we put in the negative value to dissociate the value of those who will die and those who will heal
+    for row_nb in range(0,len(destiny_grid)):
+        for column_nb in range(0,len(destiny_grid[0])):
             if grid[row_nb][column_nb] == 'x' and destiny_grid[row_nb][column_nb] == ' ':
-                if destiny(row_nb, column_nb, grid, mortality_rate):
+                if destiny(row_nb, column_nb, grid, mortality_rate):    #if they die
                     destiny_grid[row_nb][column_nb] = time_of_death
-                else:
+                else:       # if they heal
                     destiny_grid[row_nb][column_nb] = time_of_heal
     return destiny_grid
 
 
 # Final statistics function
 def final_stats(grid):
-    nb_dead = sum(row.count(' ') for row in grid)
-    nb_healed = sum(row.count('~') for row in grid)
-    nb_never_sick = sum(row.count('o') for row in grid)
+    nb_dead = 0
+    nb_healed = 0
+    nb_infected = 0
+    nb_never_sick = 0
+    for row_nb in range (0,len(grid)):
+        for column_nb in range (0,len(grid[0])):
+            element = grid[row_nb][column_nb]
+            if element == 'o':
+                nb_never_sick += 1
+            elif element == ' ':
+                nb_dead += 1
+            elif element == '~':
+                nb_healed += 1
     nb_infected = nb_healed + nb_dead
-
-
-    stats = []
-    if nb_infected != len(grid) * len(grid[0]):
-        stats.append(f"The total number of people who have been infected is: {nb_infected}")
+    if nb_infected != 2500:
+        print("The total number of people who have been infected is:", nb_infected)
     else:
-        stats.append("Everyone was infected.")
+        print("Everyone was infected.")
     if nb_healed != 0:
-        stats.append(f"The total number of people who have been healed is: {nb_healed}")
+        print("The total number of people who have been healed is:", nb_healed)
     else:
-        stats.append("No one was healed.")
-    if nb_dead == len(grid) * len(grid[0]):
-        stats.append("Everyone died.")
+        print("No one was healed.")
+    if nb_dead == 2500:
+        print("Everyone died.")
     elif nb_dead != 0:
-        stats.append(f"The total number of people who have died due to the disease is: {nb_dead}")
+        print("The total number of people who have died due to the disease is:", nb_dead)
     else:
-        stats.append("No one died.")
+        print("No one died.")
     if nb_never_sick != 0:
-        stats.append(f"{nb_never_sick} people have never been contaminated.")
+        print(nb_never_sick, "people have never been contaminated.")
     else:
-        stats.append("Everyone has been contaminated.")
-    return stats
+        print("Everyone has been contaminated.")
 
 
 # Display the grid with dynamic updates
@@ -172,10 +186,7 @@ def display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, 
                 if destiny_grid[row_nb][column_nb] == -time_period:
                     grid[row_nb][column_nb] = '~'  # Healed
 
-
-        # Clear the canvas
-        canvas.delete("all")
-
+        canvas.delete("all")    # Clear the canvas
 
         # Draw the updated grid
         for i, row in enumerate(grid):
@@ -224,9 +235,7 @@ def final_simulation():
     contamination_rate = float(input("Enter the contamination rate of the virus (a number between 1 and 100): "))
     mortality_time = int(input("Enter the mortality time of the virus (a number between 1 and 100): "))
 
-
     display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, mortality_time)
-
 
 # Run the simulation
 final_simulation()
