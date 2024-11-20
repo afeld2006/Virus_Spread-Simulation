@@ -159,6 +159,57 @@ def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortali
                     destiny_grid[row_nb][column_nb] = ' '
     return destiny_grid
 
+def final_stats(grid):
+    nb_dead = 0
+    nb_healed = 0
+    nb_infected = 0
+    nb_never_sick = 0
+    for row_nb in range (0,len(grid)):
+        for column_nb in range (0,len(grid[0])):
+            element = grid[row_nb][column_nb]
+            if element == 'o':
+                nb_never_sick += 1
+            elif element == ' ':
+                nb_dead += 1
+            elif element == '~':
+                nb_healed += 1
+    nb_infected = nb_healed + nb_dead
+    if nb_infected != 2500:
+        print("The total number of people who have been infected is:", nb_infected)
+    else:
+        print("Everyone was infected.")
+    if nb_healed != 0:
+        print("The total number of people who have been healed is:", nb_healed)
+    else:
+        print("No one was healed.")
+    if nb_dead == 2500:
+        print("Everyone died.")
+    elif nb_dead != 0:
+        print("The total number of people who have died due to the disease is:", nb_dead)
+    else:
+        print("No one died.")
+    if nb_never_sick != 0:
+        print(nb_never_sick, "people have never been contaminated.")
+    else:
+        print("Everyone has been contaminated.")
+    
+def end_message_all_death(grid,time_period):
+    print("The virus killed everyone! RIP")
+    final_stats(grid)
+    print("The simulation has stopped after", time_period, "hours.")
+
+def end_message(grid,time_period):
+    print(grid_to_string(grid))
+    final_stats(grid)
+    print("The simulation has stopped after", time_period, "hours.")
+
+def end_message_no_sick(grid,time_period):
+    print(grid_to_string(grid))
+    print("No one is sick! The simulation is over!")
+    final_stats(grid)
+    print("The simulation has stopped after", time_period, "hours.")
+
+
 def final_simulation():
     grid = init_grid() 
     destiny_grid = create_empty_grid()
@@ -167,16 +218,11 @@ def final_simulation():
     mortality_time = read_mortality_time()
     time_period = 0
     
-    while check_there_is_one_sick(grid) == True or time_period < 100:       #until the maximum time is reached or no one is sick anymore
-        if check_dead(grid) == True:
-            print("The virus killed everyone! RIP")
-            break
+
+    while check_there_is_one_sick(grid) == True :       #until the maximum time is reached or no one is sick anymore
         grid = contaminate_people(grid,contamination_rate)
-        grid = grid_to_string(grid)
-        print(display_grid_with_circles(grid))
-        if check_there_is_one_sick(grid) != True:
-            print("No one is sick! The simulation is over!")
-            break
+        # print(display_grid_with_circles(grid))
+        print(grid_to_string(grid))
         destiny_grid = create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate)
         time.sleep(0.1) # We allow time (1 second) for the audience to observe the progression of the pandemic's contamination.
         for row_nb in range (0,len(grid)):
@@ -187,7 +233,10 @@ def final_simulation():
                     grid[row_nb][column_nb] = '~'       # '~' = healed (can't contaminate anymore)
         time_period += 1
         print("The pandemic started", time_period, "hours ago.")
-        if time_period == 100:
-            print("The simulation has stopped after", time_period, "hours.")
-            break
+    if check_dead(grid) == True:
+            return end_message_all_death(grid, time_period)
+    if check_there_is_one_sick(grid) != True:
+            return end_message_no_sick(grid, time_period)
+    return end_message(grid, time_period)
+        
 final_simulation()
