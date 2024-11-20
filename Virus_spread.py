@@ -77,6 +77,7 @@ def multiple_contamination(contamination_rate):
     for i in range (0, 2):
         grid = contaminate_people(grid, contamination_rate)
     return grid
+
 #Feature 2
 
 #Ask the user for the input of the mortality rate 
@@ -151,9 +152,9 @@ def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortali
     for row_nb in range (0,len(destiny_grid)):
         for column_nb in range (0,len(destiny_grid[0])):
             if grid[row_nb][column_nb] == 'x' and destiny_grid[row_nb][column_nb] == ' ': # only for those who juste became sick
-                if destiny(row_nb, column_nb, grid, mortality_rate) == True:
+                if destiny(row_nb, column_nb, grid, mortality_rate):
                     destiny_grid[row_nb][column_nb] = time_of_death          # fix a time at which the infected will die ( in a certain time = mortality_time)
-                elif destiny(row_nb, column_nb, grid, mortality_rate) == False:
+                elif not destiny(row_nb, column_nb, grid, mortality_rate):
                     destiny_grid[row_nb][column_nb] = time_of_heal       # instead of dying like above, the infected will be healed at the end of the mortality time (an approximation of when they should heal approximately)
                 else:
                     destiny_grid[row_nb][column_nb] = ' '
@@ -219,7 +220,7 @@ def final_simulation():
     time_period = 0
     
 
-    while check_there_is_one_sick(grid) == True :       #until the maximum time is reached or no one is sick anymore
+    while check_there_is_one_sick(grid) :       #until the maximum time is reached or no one is sick anymore
         grid = contaminate_people(grid,contamination_rate)
         # print(display_grid_with_circles(grid))
         print(grid_to_string(grid))
@@ -233,9 +234,9 @@ def final_simulation():
                     grid[row_nb][column_nb] = '~'       # '~' = healed (can't contaminate anymore)
         time_period += 1
         print("The pandemic started", time_period, "hours ago.")
-    if check_dead(grid) == True:
+    if check_dead(grid) :
             return end_message_all_death(grid, time_period)
-    if check_there_is_one_sick(grid) != True:
+    if not check_there_is_one_sick(grid):
             return end_message_no_sick(grid, time_period)
     return end_message(grid, time_period)
         
