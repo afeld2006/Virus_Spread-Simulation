@@ -16,8 +16,6 @@ def create_grid():
 def random_contamination(grid):
     x = rd.randint(0, len(grid)-1)
     y = rd.randint(0, len(grid)-1)
-    x = rd.randint(0, len(grid)-1)
-    y = rd.randint(0, len(grid)-1)
     grid[x][y] = 'x'
     return grid
 
@@ -36,42 +34,6 @@ def grid_to_string(grid):
             grid_display = grid_display + tile
         grid_display = grid_display +'\n'
     return grid_display
-
-#Find the contaminated people
-def find_contaminated_people(grid):
-    contaminated_people = []
-    for row in range (0, len(grid)):
-        for element in range (0, len(grid[0])):
-            if grid[row][element] == 'x':
-                contaminated_people_coordinates = row, element
-                contaminated_people.append(contaminated_people_coordinates)
-    return contaminated_people
-
-# #Contaminate people
-def contaminate_people(grid, contamination_rate):
-    list_contaminated = find_contaminated_people(grid)  # Get the contaminated people once
-    for x, y in list_contaminated:  # Loop through all contaminated people
-        if x - 1 >= 0 and grid[x-1][y] != '~' and grid[x-1][y] != ' ':  # Check the cell above
-            if rd.uniform(0, 100) <= contamination_rate:
-                grid[x-1][y] = 'x'
-        if y - 1 >= 0 and grid[x][y-1] != '~' and grid[x][y-1] != ' ':  # Check the cell to the left
-            if rd.uniform(0, 100) <= contamination_rate:
-                grid[x][y-1] = 'x'
-        if x + 1 < len(grid) and grid[x+1][y] != '~' and grid[x+1][y] != ' ':  # Check the cell below
-            if rd.uniform(0, 100) <= contamination_rate:
-                grid[x+1][y] = 'x'
-        if y + 1 < len(grid[0]) and grid[x][y+1] != '~' and grid[x][y+1] != ' ':  # Check the cell to the right
-            if rd.uniform(0, 100) <= contamination_rate:
-                grid[x][y+1] = 'x'
-    return grid
-
-
-def multiple_contamination(contamination_rate):
-    grid = init_grid()   
-    for i in range (0, 5):
-        grid = contaminate_people(grid, contamination_rate)
-    return grid
-print(grid_to_string(multiple_contamination(50)))
 
 #Feature 2
 
@@ -106,40 +68,103 @@ def read_mortality_time():
             return int(mortality_time)
         else: 
             print("Invalid entry, please enter a new number")
+            
+#Feature 3
+            
+#Find the contaminated people
+def find_contaminated_people(grid):
+    contaminated_people = []
+    for row in range (0, len(grid)):
+        for element in range (0, len(grid[0])):
+            if grid[row][element] == 'x':
+                contaminated_people_coordinates = row, element
+                contaminated_people.append(contaminated_people_coordinates)
+    return contaminated_people
+
+# #Contaminate people
+def contaminate_people(grid, contamination_rate):
+    list_contaminated = find_contaminated_people(grid)  # Get the contaminated people once
+    for x, y in list_contaminated:  # Loop through all contaminated people
+        if x - 1 >= 0 and grid[x-1][y] != '~' and grid[x-1][y] != ' ':  # Check the cell above
+            if rd.uniform(0, 100) <= contamination_rate:
+                grid[x-1][y] = 'x'
+        if y - 1 >= 0 and grid[x][y-1] != '~' and grid[x][y-1] != ' ':  # Check the cell to the left
+            if rd.uniform(0, 100) <= contamination_rate:
+                grid[x][y-1] = 'x'
+        if x + 1 < len(grid) and grid[x+1][y] != '~' and grid[x+1][y] != ' ':  # Check the cell below
+            if rd.uniform(0, 100) <= contamination_rate:
+                grid[x+1][y] = 'x'
+        if y + 1 < len(grid[0]) and grid[x][y+1] != '~' and grid[x][y+1] != ' ':  # Check the cell to the right
+            if rd.uniform(0, 100) <= contamination_rate:
+                grid[x][y+1] = 'x'
+    return grid
 
 
-#check alive function 
-def run_simulation(grid):
-    count_alive = 0
-    for row in grid:
-        for element in row:
-            if element == 'x' or element == 'o':
-                count_alive += 1
-    return count_alive
+#Create a destiny grid to know if people will die or heal if they get infected
+# def destiny(mortality_rate):
+#     destiny_grid = init_grid()
+#     for i in range (0, len(destiny_grid)):
+#         for j in range(0, len(destiny_grid[0])):
+#             if rd.uniform(0, 100) <= mortality_rate:
+#                 destiny_grid[i][j] = 'D'
+#             else:
+#                 destiny_grid[i][j] = 'A'
+#     return destiny_grid
+
+def create_destiny_grid(mortality_rate):
+    return [['D' if rd.uniform(0, 100) <= mortality_rate else 'A' for _ in range(50)] for _ in range(50)]
+    
+#Time passes
+def time_passing(grid):
+    time_grid = [[0 for i in range(50)] for i in range(50)]
+    for i in range(0, len(time_grid)):
+        for j in range(0, len(time_grid[0])): 
+            if grid[i][j] == 'x':
+                time_grid[i][j] += 1
+    return time_grid
+ 
+#The function indicates the final state of the person
+def final_state(grid, mortality_rate, mortality_time):
+    original_grid = grid
+    for i in range(0, len(time_passing(original_grid))):
+        for j in range(0, len(time_passing(original_grid)[0])):
+            if time_passing(original_grid)[i][j] == mortality_time:
+                if create_destiny_grid(mortality_rate)[i][j] == 'A':
+                    grid[i][j]='~'
+                else:
+                    grid[i][j]=' '
+    return grid 
+       
+#Whole function that takes everything:
+def final_grid(mortality_rate, mortality_time, contamination_rate):
+    # time_grid = [[0 for i in range(50)] for i in range(50)]
+    destiny_grid = create_destiny_grid(mortality_rate)
+    grid = init_grid()
+    for i in range (0, 5):
+        contaminate_people(grid, contamination_rate)
+        time_passing(time_grid)
+        final_state(grid, mortality_rate, mortality_time)
+        print(grid_to_string(grid))
+    return grid
+
+# contaminate_people(grid, contamination_rate)
+#         time_passing(grid, time_grid)
+#         final_state(grid, time_grid, destiny_grid, mortality_time)
+#         print(grid_to_string(grid))
+#         print("\n" + "="*50 + "\n")
 
 
-#check dead
+#Feature 4
+
+#Check if everyone is dead 
 def check_dead(grid):
     count_dead = 0
     for row in grid:
         for element in row:
-            if element == 'd':
+            if element == ' ':
                 count_dead += 1
     if count_dead == 2500:
         return True
     else:
         return False
 
-#Once someone is sick, he dies or recovers
-import random 
-
-mortality_rate = read_mortality_rate
-def destiny(grid, mortality_rate):
-    for row in grid:
-        for element in row:
-            if element == 'x':
-                if random.random() < mortality_rate/100:
-                    element = ' '
-                else:
-                    element = '~'
-    return grid
