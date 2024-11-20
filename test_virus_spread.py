@@ -156,3 +156,42 @@ def test_check_dead():
     result = check_dead(grid_dead)
     assert result == True 
     
+def test_destiny():
+    grid = [['x', ' ', ' '], ['x', ' ', ' '], ['x', ' ', ' ']]
+    x = 0
+    y = 0
+    mortality_rate = 100
+    
+import pytest
+from unittest.mock import patch
+
+from virus_spread import create_destiny_grid
+
+def mock_destiny(row_nb, column_nb, grid, mortality_rate):
+    if (row_nb + column_nb) % 2 == 0:  
+        return True 
+    return False  
+
+def test_create_destiny_grid():
+    grid = [
+        ['o', 'o', 'o'],
+        ['o', 'x', 'o'],
+        ['o', 'o', 'x']
+    ]
+    destiny_grid = [
+        [' ', ' ', ' '],
+        [' ', ' ', ' '],
+        [' ', ' ', ' ']
+    ]
+    time_period = 5
+    mortality_time = 3
+    mortality_rate = 50  
+
+    expected_destiny_grid = [
+        [' ', ' ', ' '],  
+        [8, ' ', ' '],    
+        [' ', 8, ' ']     
+    ]
+    with patch('virus_spread.destiny', side_effect=mock_destiny):
+        result = create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate)
+    assert result == expected_destiny_grid, f"Expected:\n{expected_destiny_grid}\nGot:\n{result}"
