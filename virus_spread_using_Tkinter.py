@@ -126,8 +126,8 @@ def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortali
                     destiny_grid[row_nb][column_nb] = time_of_heal
     return destiny_grid
 
-# Display the grid with colored circles
-def display_grid_with_circles(grid):
+# Display the grid with dynamic updates
+def display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, mortality_time):
     root = tk.Tk()
     root.title("Pandemic Simulation")
 
@@ -142,44 +142,21 @@ def display_grid_with_circles(grid):
     canvas = tk.Canvas(root, width=canvas_width, height=canvas_height, bg="white")
     canvas.pack()
 
-    # Define colors for different states
-    colors = {"o": "#5ded58", "x": "#eb3838", "~": "#3734e3", " ": "white"}
-
-    # Draw the grid
-    for i, row in enumerate(grid):
-        for j, cell in enumerate(row):
-            x1 = j * cell_size
-            y1 = i * cell_size
-            x2 = x1 + cell_size
-            y2 = y1 + cell_size
-            canvas.create_oval(x1, y1, x2, y2, fill=colors[cell], outline="black")
-
-    root.mainloop()
-
-# Final simulation function
-def final_simulation():
-    grid = init_grid()
-    destiny_grid = create_empty_grid()
-    mortality_rate = read_mortality_rate()
-    contamination_rate = read_contamination_rate()
-    mortality_time = read_mortality_time()
+    # Define update delay and tracking variables
+    update_delay = 100  # milliseconds
     time_period = 0
+    destiny_grid = create_empty_grid()
 
-    while check_there_is_one_sick(grid) or time_period < 100:
-        if check_dead(grid):
-            print("The virus killed everyone! RIP")
-            break
+    def update_grid():
+        nonlocal time_period, grid, destiny_grid
 
+        # Apply contamination
         grid = contaminate_people(grid, contamination_rate)
-        print(display_grid_with_circles(grid))
 
-        if not check_there_is_one_sick(grid):
-            print("No one is sick! The simulation is over!")
-            break
-
+        # Update destiny grid
         destiny_grid = create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate)
-        time.sleep(0.1)
 
+        # Apply effects of destiny (death or healing)
         for row_nb in range(len(grid)):
             for column_nb in range(len(grid[0])):
                 if destiny_grid[row_nb][column_nb] == time_period:
@@ -187,11 +164,40 @@ def final_simulation():
                 if destiny_grid[row_nb][column_nb] == -time_period:
                     grid[row_nb][column_nb] = '~'  # Healed
 
+        # Clear the canvas
+        canvas.delete("all")
+
+        # Draw the updated grid
+        colors = {"o": "green", "x": "#eb3838", "~": "#3734e3", " ": "white"}
+        for i, row in enumerate(grid):
+            for j, cell in enumerate(row):
+                x1, y1 = j * cell_size, i * cell_size
+                x2, y2 = x1 + cell_size, y1 + cell_size
+                canvas.create_oval(x1, y1, x2, y2, fill=colors[cell])
+
+        # Check end conditions
+        if check_dead(grid):
+            print("The virus killed everyone! RIP")
+            return
+        if not check_there_is_one_sick(grid):
+            print("No one is sick! The simulation is over!")
+            return
+
+        # Increment time period and schedule next update
         time_period += 1
-        print(f"The pandemic started {time_period} hours ago.")
-        if time_period == 100:
-            print(f"The simulation has stopped after {time_period} hours.")
-            break
+        root.after(update_delay, update_grid)
+
+    update_grid()  # Start the update loop
+    root.mainloop()
+
+# Final simulation function
+def final_simulation():
+    grid = init_grid()
+    mortality_rate = read_mortality_rate()
+    contamination_rate = read_contamination_rate()
+    mortality_time = read_mortality_time()
+
+    display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, mortality_time)
 
 # Run the simulation
 final_simulation()
