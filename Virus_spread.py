@@ -1,7 +1,7 @@
 #Feature 1
+from interface import display_grid_with_circles
 import random as rd
 import time
-
 #Create a grid of 1500 person of healthy people
 def create_grid():
     grid = []
@@ -172,7 +172,8 @@ def final_simulation():
             print("The virus killed everyone! RIP")
             break
         grid = contaminate_people(grid,contamination_rate)
-        print(grid_to_string(grid))
+        grid = grid_to_string(grid)
+        print(display_grid_with_circles(grid))
         if check_there_is_one_sick(grid) != True:
             print("No one is sick! The simulation is over!")
             break
