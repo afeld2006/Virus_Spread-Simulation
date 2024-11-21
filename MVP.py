@@ -1,7 +1,7 @@
 #Feature 1
-from interface import display_grid_with_circles
 import random as rd
 import time
+
 #Create a grid of 1500 person of healthy people
 def create_grid():
     grid = []
@@ -32,7 +32,6 @@ def random_contamination(grid):
 def init_grid():
     grid = random_contamination(create_grid())
     return grid 
-
 
 #Grid to string
 def grid_to_string(grid):
@@ -75,44 +74,51 @@ def contaminate_people(grid, contamination_rate):
 
 def multiple_contamination(contamination_rate):
     grid = init_grid()   
-    for i in range (0, 5):
+    for i in range (0, 2):
         grid = contaminate_people(grid, contamination_rate)
     return grid
-
 #Feature 2
 
 #Ask the user for the input of the mortality rate 
 def read_mortality_rate():
     while True:
-        mortality_rate = input("Enter the mortality rate of the virus (a number between 1 and 100):")
+        mortality_rate = input("Enter the mortality rate of the virus (a percentage between 0 and 100):")
         try:
             float(mortality_rate)
-            return float(mortality_rate)
+            if not 0 <= float(mortality_rate) <= 100:
+                print("Invalid entry, please enter a new number:")
+            else: 
+                return float(mortality_rate)
         except ValueError:
-                print("Invalid entry, please enter a new number")
-
+            print("Invalid entry, please enter a new number:")
 
 
 #Ask the user for the input of the contamination rate 
 def read_contamination_rate():
     while True:
-        contamination_rate = input("Enter the contamination rate of the virus (a number between 1 and 100):")
+        contamination_rate = input("Enter the contamination rate of the virus (a percentage between 0 and 100):")
         try:
             float(contamination_rate)
-            return float(contamination_rate)
+            if not 0 <= float(contamination_rate) <= 100:
+                print("Invalid entry, please enter a new number:")
+            else: 
+                return float(contamination_rate)
         except ValueError:
-                print("Invalid entry, please enter a new number")
+            print("Invalid entry, please enter a new number:")
                 
 
 #Ask the user for the mortality time 
 def read_mortality_time():
     while True:
-        mortality_time = input("Enter the mortality time of the virus (a number between 1 and 100):")
-        if mortality_time.isdigit():
-            return int(mortality_time)
-        else: 
-            print("Invalid entry, please enter a new number")
-
+        mortality_time = input("Enter how long (in days) it takes to die/heal from the virus (a positive integer):")
+        try:
+            int(mortality_time)
+            if not 0 <= int(mortality_time):
+                print("Invalid entry, please enter a new number:")
+            else: 
+                return int(mortality_time)
+        except ValueError:
+            print("Invalid entry, please enter a new number:")
 
 #check alive function 
 def check_there_is_one_sick(grid):
@@ -153,65 +159,43 @@ def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortali
     for row_nb in range (0,len(destiny_grid)):
         for column_nb in range (0,len(destiny_grid[0])):
             if grid[row_nb][column_nb] == 'x' and destiny_grid[row_nb][column_nb] == ' ': # only for those who juste became sick
-                if destiny(row_nb, column_nb, grid, mortality_rate):
+                if destiny(row_nb, column_nb, grid, mortality_rate) == True:
                     destiny_grid[row_nb][column_nb] = time_of_death          # fix a time at which the infected will die ( in a certain time = mortality_time)
-                elif not destiny(row_nb, column_nb, grid, mortality_rate):
+                elif destiny(row_nb, column_nb, grid, mortality_rate) == False:
                     destiny_grid[row_nb][column_nb] = time_of_heal       # instead of dying like above, the infected will be healed at the end of the mortality time (an approximation of when they should heal approximately)
                 else:
                     destiny_grid[row_nb][column_nb] = ' '
     return destiny_grid
-
 def final_stats(grid):
-    nb_dead = 0
-    nb_healed = 0
-    nb_infected = 0
-    nb_never_sick = 0
-    for row_nb in range (0,len(grid)):
-        for column_nb in range (0,len(grid[0])):
-            element = grid[row_nb][column_nb]
-            if element == 'o':
-                nb_never_sick += 1
-            elif element == ' ':
-                nb_dead += 1
-            elif element == '~':
-                nb_healed += 1
+    nb_dead = sum(row.count(' ') for row in grid)
+    nb_healed = sum(row.count('~') for row in grid)
+    nb_never_sick = sum(row.count('o') for row in grid)
     nb_infected = nb_healed + nb_dead
-    if nb_infected != 2500:
-        print("The total number of people who have been infected is:", nb_infected)
+
+
+    stats = ""
+    if nb_infected != len(grid) * len(grid[0]):
+        stats+=f"The total number of people who have been infected is: {nb_infected}.\n"
     else:
-        print("Everyone was infected.")
+        stats+="Everyone was infected.\n"
     if nb_healed != 0:
-        print("The total number of people who have been healed is:", nb_healed)
+        stats+=f"The total number of people who have been healed is: {nb_healed}.\n"
     else:
-        print("No one was healed.")
-    if nb_dead == 2500:
-        print("Everyone died.")
+        stats+="No one was healed."
+    if nb_dead == len(grid) * len(grid[0]):
+        stats+="Everyone died."
     elif nb_dead != 0:
-        print("The total number of people who have died due to the disease is:", nb_dead)
+        stats += f"The total number of people who have died due to the disease is: {nb_dead}.\n"
     else:
-        print("No one died.")
+        stats+="No one died.\n"
     if nb_never_sick != 0:
-        print(nb_never_sick, "people have never been contaminated.")
+        stats+= f"{nb_never_sick} people have never been contaminated.\n"
     else:
-        print("Everyone has been contaminated.")
-    
-def end_message_all_death(grid,time_period):
-    print("The virus killed everyone! RIP")
-    final_stats(grid)
-    print("The simulation has stopped after", time_period, "hours.")
+        stats+= "Everyone has been contaminated.\n"
+    return stats
 
-def end_message(grid,time_period):
-    print(grid_to_string(grid))
-    final_stats(grid)
-    print("The simulation has stopped after", time_period, "hours.")
-
-def end_message_no_sick(grid,time_period):
-    print(grid_to_string(grid))
-    print("No one is sick! The simulation is over!")
-    final_stats(grid)
-    print("The simulation has stopped after", time_period, "hours.")
-
-
+# grid = init_grid()
+# print(final_stats(grid))
 def final_simulation():
     grid = init_grid() 
     destiny_grid = create_empty_grid()
@@ -220,10 +204,8 @@ def final_simulation():
     mortality_time = read_mortality_time()
     time_period = 0
     
-
-    while check_there_is_one_sick(grid) :       #until the maximum time is reached or no one is sick anymore
+    while check_there_is_one_sick(grid):       #until the maximum time is reached or no one is sick anymore
         grid = contaminate_people(grid,contamination_rate)
-        # print(display_grid_with_circles(grid))
         print(grid_to_string(grid))
         destiny_grid = create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate)
         time.sleep(0.1) # We allow time (1 second) for the audience to observe the progression of the pandemic's contamination.
@@ -234,11 +216,14 @@ def final_simulation():
                 if destiny_grid[row_nb][column_nb] == - time_period:
                     grid[row_nb][column_nb] = '~'       # '~' = healed (can't contaminate anymore)
         time_period += 1
-        print("The pandemic started", time_period, "hours ago.")
-    if check_dead(grid) :
-            return end_message_all_death(grid, time_period)
+        if time_period == 1:
+            print("The pandemic started yesterday.")
+        else:
+            print("The pandemic started", time_period, "days ago.")
+    print(grid_to_string(grid))
+    if check_dead(grid):
+        print("The virus killed everyone! RIP")
     if not check_there_is_one_sick(grid):
-            return end_message_no_sick(grid, time_period)
-    return end_message(grid, time_period)
-        
+        print("No one is sick! The simulation is over!")
+    print(final_stats(grid))
 final_simulation()
