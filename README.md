@@ -3,8 +3,7 @@
 
 ## 📖 OVERVIEW 📖
 
-For the second coding week, our group has chosen to modelize a virus spread. Our aim is for the user to input some factors, like the spread rate of the epidemic, the mortality rate of the virus, 
-
+For the second coding week, our group has chosen to modelize a virus spread. Our aim is for the user to input some factors, like spread rate and mortality rate, to receive a visual representation of the resulting pandemic. 
 
 ## 👥 GROUP MEMBERS 👥
 
@@ -36,14 +35,6 @@ Once the user has entered the data, our program will modelize a pandemic that fo
 - `😊` : **recovered** people
 - `  ` : **dead** people
 
-## 🎯 OUR MVP 🎯
-
-Our **minimum viable product** was to represent the simulation in an interface with colored dots. The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **length** of the sickness. 
-
-## 🚀 BEYONG THE MVP 🚀
-
-Once we were finished with the MVP, we decided to go further and add the **emoji theme**, as well as a display showing the pandemic's **statistics** on the population sample. 
-
 ## 💡 HOW TO LAUNCH THE SIMULATION 💡
 
 👉 **Open** a new terminal on your computer.   
@@ -51,4 +42,10 @@ Once we were finished with the MVP, we decided to go further and add the **emoji
 👉 **Go** to the directory: `cd Virus_spreading_simulation\` and then the file: `python3 virus_spread.py`   
 👉 **Enter** the desired input and watch the simulation!
 
+## 🎯 OUR MVP 🎯
 
+Our **minimum viable product** was to represent the simulation in the user's terminal using an 'o' for a **healthy** person, an 'x' for a **sick** one, a '~' for a **recovered** person, and an empty space for a **dead** one. The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **length** of the sickness. 
+
+## 🚀 BEYONG THE MVP 🚀
+
+Once we were finished with the MVP, we decided to go further and add an interface using `tkinter`. We created the **color theme** and the **emoji theme**, as well as a display showing the pandemic's **statistics** on the population sample, with **graphs** for exemple. 
