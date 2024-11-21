@@ -1,9 +1,13 @@
 # 🦠 VIRUS SPREAD SIMULATION 🦠
 <br/>
 
-## 📖 OVERVIEW 📖
+## 📝 DESCRIPTION 📝
 
-For the second coding week, our group has chosen to modelize a virus spread. Our aim is for the user to input some factors, like spread rate and mortality rate, to receive a visual representation of the resulting pandemic. 
+For the second coding week, our group has chosen to modelize a virus spread. This simulation asks the user for inputs such as:
+- The **mortality** rate of the virus, as a percentage,
+- The **contamination** rate of the virus, also as a percentage,
+- The **length** of the sickness, in days.
+Once the user has entered the data, our program will modelize a pandemic that follows it.
 
 ## 👥 GROUP MEMBERS 👥
 
@@ -13,28 +17,6 @@ Our team, **SALES**, is composed of:
 - **L**ucile MEHU
 - **E**lise DECKER
 - **S**imon FIEHL
-
-
-## 📝 DESCRIPTION 📝
-
-This simulation asks the user for inputs such as:
-- The **mortality** rate of the virus, as a percentage,
-- The **contamination** rate of the virus, also as a percentage,
-- The **length** of the sickness, in days.
-
-Once the user has entered the data, our program will modelize a pandemic that follows it. Different modes can be chosen to visualize the pandemic, like the **colors** mode or the **emoji** mode.
-
-##### 1. Colors mode 🎨
-- <img src="greendot.jpeg" alt="drawing" width="20"/> : **healthy** people
-- <img src="reddot.jpeg" alt="drawing" width="20"/> : **sick** people 
-- <img src="bluedot.png" alt="drawing" width="20"/> : **recovered** people
-- $~~~~~$ : **dead** people
-
-##### 2. Emoji mode 🙂
-- `👤` : **healthy** people
-- `🦠` : **sick** people 
-- `😊` : **recovered** people
-- `💀` : **dead** people
 
 ## 💡 HOW TO LAUNCH THE SIMULATION 💡
 
@@ -61,7 +43,21 @@ Our **minimum viable product** was to represent the simulation in the user's ter
 
 ### 🚀 BEYOND THE MVP 🚀
 
-Once we were finished with the MVP, we decided to go further and add an interface using `tkinter`. We created the **color theme** and the **emoji theme**, as well as a display showing the pandemic's **statistics** on the population sample, with **graphs** for exemple. Here is how you can access it:   
+Once we were finished with the MVP, we decided to go further and add an interface using `tkinter`.   
+
+We created a **color theme 🎨**:
+- <img src="greendot.jpeg" alt="drawing" width="20"/> : **healthy** people
+- <img src="reddot.jpeg" alt="drawing" width="20"/> : **sick** people 
+- <img src="bluedot.png" alt="drawing" width="20"/> : **recovered** people
+- $~~~~~$ : **dead** people
+
+and an **emoji theme 🙂**:
+- `👤` : **healthy** people
+- `🦠` : **sick** people 
+- `😊` : **recovered** people
+- `💀` : **dead** people
+
+We later added a display showing the pandemic's **statistics** on the population sample, with **graphs** for exemple. Here is how you can access it:   
 
 👉 **Open** a new terminal on your computer.    
 
