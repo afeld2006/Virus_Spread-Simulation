@@ -44,12 +44,18 @@ Here is how you can access our project!
 
 Our **minimum viable product** was to represent the simulation in the user's terminal using an 'o' for a **healthy** person, an 'x' for a **sick** one, a '~' for a **recovered** person, and an empty space for a **dead** one. The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **length** of the sickness. Here is how you can access it:
 
+👉 **Check** you have both python and git installed and configured. 
+
 👉 **Open** a new terminal on your computer.    
 
 👉 **Clone** our main branch with SSH using the following command:   
 `git clone git@gitlab-student.centralesupelec.fr:lucile.mehu/virus_spreading_simulation.git`   
 
-👉 **Go** to the directory: `cd Virus_spreading_simulation\` and then the file: `python3 mvp/MVP.py`   
+👉 **Go** to the project directory: `cd Virus_spreading_simulation\` 
+
+👉 **Go** to the MVP branch: `git checkout mvp`
+
+👉 **Run** the MVP using the command: `python3 virus_simulation.py` if you have a MAC and `python virus_simulation.py` if not. 
 
 👉 **Enter** the desired input and watch the simulation!
 
@@ -62,6 +68,14 @@ Once we were finished with the MVP, we decided to go further and add an interfac
 👉 **Clone** our main branch with SSH using the following command:   
 `git clone git@gitlab-student.centralesupelec.fr:lucile.mehu/virus_spreading_simulation.git`   
 
-👉 **Go** to the directory: `cd Virus_spreading_simulation\` and then the file: `python3 main/Virus_spread.py`   
+👉 **Go** to the project directory: `cd Virus_spreading_simulation\` 
+
+👉 **Go** to the main branch: `git checkout main`
+
+👉 **Run** the MVP using the command: `python3 Virus_spread.py` if you have a MAC and `python Virus_spread.py` if not. 
 
 👉 **Enter** the desired input and watch the simulation!
+
+## 💯 TEST COVERAGE 💯
+
+
