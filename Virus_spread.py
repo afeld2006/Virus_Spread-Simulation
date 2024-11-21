@@ -1,5 +1,5 @@
 #Feature 1
-from interface import display_grid_with_circles
+
 import random as rd
 import time
 #Create a grid of 1500 person of healthy people
@@ -72,13 +72,6 @@ def contaminate_people(grid, contamination_rate):
                 grid[x][y+1] = 'x'
     return grid
 
-
-def multiple_contamination(contamination_rate):
-    grid = init_grid()   
-    for i in range (0, 5):
-        grid = contaminate_people(grid, contamination_rate)
-    return grid
-
 #Feature 2
 
 #Ask the user for the input of the mortality rate 
@@ -139,12 +132,8 @@ def check_dead(grid):
         return False
 
 #Once someone is sick, he dies or recovers, choose his destiny/future
-def destiny(x, y, grid, mortality_rate):      
-    if grid[x][y] == 'x':
-        if rd.uniform(0,100) < mortality_rate:      # probability of dying
-            return True         # he will die
-        else:
-            return False        # he will heal
+def destiny(mortality_rate):      
+    return rd.uniform(0,100) < mortality_rate    # probability of dying
 
 
 def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate):
@@ -153,12 +142,10 @@ def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortali
     for row_nb in range (0,len(destiny_grid)):
         for column_nb in range (0,len(destiny_grid[0])):
             if grid[row_nb][column_nb] == 'x' and destiny_grid[row_nb][column_nb] == ' ': # only for those who juste became sick
-                if destiny(row_nb, column_nb, grid, mortality_rate):
+                if destiny(mortality_rate):
                     destiny_grid[row_nb][column_nb] = time_of_death          # fix a time at which the infected will die ( in a certain time = mortality_time)
-                elif not destiny(row_nb, column_nb, grid, mortality_rate):
-                    destiny_grid[row_nb][column_nb] = time_of_heal       # instead of dying like above, the infected will be healed at the end of the mortality time (an approximation of when they should heal approximately)
                 else:
-                    destiny_grid[row_nb][column_nb] = ' '
+                    destiny_grid[row_nb][column_nb] = time_of_heal       # instead of dying like above, the infected will be healed at the end of the mortality time (an approximation of when they should heal approximately)
     return destiny_grid
 
 def final_stats(grid):
@@ -241,4 +228,4 @@ def final_simulation():
             return end_message_no_sick(grid, time_period)
     return end_message(grid, time_period)
         
-final_simulation()
+# final_simulation()
