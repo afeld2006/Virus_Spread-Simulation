@@ -7,12 +7,13 @@ For the second coding week, our group has chosen to modelize a virus spread. Our
 
 ## 👥 GROUP MEMBERS 👥
 
-Our team is composed of:
-- **Simon FIEHL**
-- **Solal BOUTIN KOSOWSKI**
-- **Lucile MEHU**
-- **Arthur FELD**
-- **Elise DECKER**
+Our team, **SALES**, is composed of:
+- **S**olal BOUTIN KOSOWSKI
+- **A**rthur FELD
+- **L**ucile MEHU
+- **E**lise DECKER
+- **S**imon FIEHL
+
 
 ## 📝 DESCRIPTION 📝
 
@@ -38,7 +39,8 @@ Once the user has entered the data, our program will modelize a pandemic that fo
 ## 💡 HOW TO LAUNCH THE SIMULATION 💡
 
 👉 **Open** a new terminal on your computer.   
-👉 **Clone** our main branch with SSH using the following command: `git clone git@gitlab-student.centralesupelec.fr:lucile.mehu/virus_spreading_simulation.git`.   
+👉 **Clone** our main branch with SSH using the following command: 
+`git clone git@gitlab-student.centralesupelec.fr:lucile.mehu/virus_spreading_simulation.git`.   
 👉 **Go** to the directory: `cd Virus_spreading_simulation\` and then the file: `python3 virus_spread.py`   
 👉 **Enter** the desired input and watch the simulation!
 
