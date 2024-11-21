@@ -262,8 +262,8 @@ def setup_legend(graph_frame):
     # Define the legend text
     legend_text = (
         "Number of deaths | black\n"
-        "Number of healed people | #a6d9f5\n"
-        "Number of non-contaminated people | #c1f5a6"
+        "Number of healed people | blue\n"
+        "Number of non-contaminated people | green\n"
     )
     
     # Add the legend text to the legend_canvas
@@ -373,9 +373,15 @@ def final_simulation(contamination_rate, mortality_rate, mortality_time):
     pause_button = tk.Button(button_frame, text="Pause", command=toggle_pause)
     pause_button.pack(side="left", padx=5)
 
+    def restart_simulation():
+        window.destroy()
+        final_simulation(contamination_rate, mortality_rate, mortality_time)
+    
     # Resume button (initially disabled)
     resume_button = tk.Button(button_frame, text="Resume", command=toggle_pause, state="disabled")
-    resume_button.pack(side="left", padx=5)
+    resume_button.pack(side="left", padx=10)
+    restart_button = tk.Button(button_frame, text = "Restart", command=restart_simulation)
+    restart_button.pack(side="left", padx = 10)
 
     # Configure column weights for layout management
     # main_frame.grid_columnconfigure(0, weight=1)  # Left side (empty for now)
