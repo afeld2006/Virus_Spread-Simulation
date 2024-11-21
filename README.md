@@ -50,7 +50,7 @@ The population sample was of **2500** people, and the three inputs were the **mo
 
 ### 🚀 BEYOND THE MVP 🚀
 
-Once we were finished with the MVP, we decided to go further and add an interface using `tkinter`, so make sure you have it installed.   
+Once we were finished with the MVP, we decided to go further and add an interface using `tkinter` and `matplotlib` , so make sure you have them installed.   
 
 We created a **color theme 🎨**:
 - <img src="greendot.jpeg" alt="drawing" width="20"/> : **healthy** people
