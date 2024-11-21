@@ -276,9 +276,9 @@ def final_simulation():
     simulation_canvas.pack()
 
     # Add the simulation canvas to the left frame
-    graph_canvas = tk.Canvas(left_frame, width=canvas_width, height=canvas_height, bg="white")
-    graph_canvas.pack()   #add the widget to the window
-    
+    graph_canvas = tk.Canvas(right_frame, width=canvas_width, height=canvas_height, bg="white")
+    graph_canvas.pack(side = "top")   #add the widget to the window
+    80
     destiny_grid = create_empty_grid()     # originally the destiny grid is empty as no one is yet contaminated, thus no one has a destiny yet
 
     # Create a canvas in the upper left corner of specific dimensions
