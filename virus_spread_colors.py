@@ -447,13 +447,4 @@ def final_simulation(contamination_rate, mortality_rate, mortality_time):
     window.after(update_delay,update_grid)
     
 # Run the simulation
-def destroy_all_tk_windows():
-    """
-    Safely destroys all Tkinter windows currently open on the computer.
-    """
-    if tk._default_root is not None:  # Check if there is a root window
-        for window in list(tk._default_root.children.values()):  # Iterate over child windows
-            window.destroy()
-        tk._default_root.destroy()  # Destroy the main root window
-destroy_all_tk_windows()
 main_menu()
