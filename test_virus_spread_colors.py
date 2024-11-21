@@ -138,7 +138,7 @@ from virus_spread_colors import check_there_is_one_sick
 from virus_spread_colors import check_dead
 from virus_spread_colors import destiny
 from virus_spread_colors import create_destiny_grid
-from virus_spread_colors import final_simulation
+from virus_spread_colors import final_stats
 
 def test_check_there_is_one_sick():
     grid_sick = [['x', ' ', ' '], ['x', ' ', ' '], ['x', ' ', ' ']]
@@ -155,4 +155,39 @@ def test_check_dead():
     assert result == False
     result = check_dead(grid_dead)
     assert result == True 
-    
+
+def test_destiny():
+    mortality_rate = 100
+    with patch('random.uniform', return_value = 60):
+        result = destiny(mortality_rate)
+        assert result == True
+
+def test_create_destiny_grid():
+    grid = [['x', 'x', ' '], [' ', ' ', ' '], [' ', ' ', ' ']]
+    destiny_grid = [[3, ' ', ' '], [' ', ' ', ' '], [' ', ' ', ' ']]
+    new_grid = [[3, 4, ' '], [' ', ' ', ' '], [' ', ' ', ' ']]
+    mortality_time = 3
+    mortality_rate = 100
+    time_period = 1
+    with patch('random.uniform', return_value = 60):
+        result = create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate)
+        assert result == new_grid
+        
+
+def test_final_stats():
+    grid = [
+        ['o', '~', ' '],
+        ['o', 'o', 'o'],
+        ['~', ' ', '~']
+    ]
+    expected_output = (
+        "The total number of people who have been infected is: 5.\n"
+        "The total number of people who have been healed is: 3.\n"
+        "The total number of people who have died due to the disease is: 2.\n"
+        "4 people have never been contaminated.\n"
+    )
+    result = final_stats(grid)    
+    assert result == expected_output
+
+
+
