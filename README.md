@@ -38,10 +38,13 @@ Once the user has entered the data, our program will modelize a pandemic that fo
 
 ## 💡 HOW TO LAUNCH THE SIMULATION 💡
 
-👉 **Open** a new terminal on your computer.   
+👉 **Open** a new terminal on your computer.    
+
 👉 **Clone** our main branch with SSH using the following command:   
-`git clone git@gitlab-student.centralesupelec.fr:lucile.mehu/virus_spreading_simulation.git`.   
-👉 **Go** to the directory: `cd Virus_spreading_simulation\` and then the file: `python3 virus_spread.py`   
+`git clone git@gitlab-student.centralesupelec.fr:lucile.mehu/virus_spreading_simulation.git`   
+
+👉 **Go** to the directory: `cd Virus_spreading_simulation\` and then the file: `python3 virus_spread.py`      
+
 👉 **Enter** the desired input and watch the simulation!
 
 ## 🎯 OUR MVP 🎯
