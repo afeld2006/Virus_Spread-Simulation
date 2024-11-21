@@ -429,7 +429,7 @@ def final_simulation(contamination_rate, mortality_rate, mortality_time):
             for j, cell in enumerate(row):
                 x1, y1 = j * cell_size, i * cell_size   #j*cell_size = where the pixel start =x1, same logic for the other coordinates
                 x2, y2 = x1 + cell_size, y1 + cell_size
-                simulation_canvas.create_oval(x1, y1, x2, y2, fill=colors[cell])
+                simulation_canvas.create_oval(x1, y1, x2, y2, fill=colors[cell], outline = "white")
         
         #check end conditions
         if check_there_is_one_sick(grid):
