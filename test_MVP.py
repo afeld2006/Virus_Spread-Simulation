@@ -5,24 +5,9 @@ from contextlib import redirect_stdout
 
 #Feature 1
 
-from virus_spread import create_grid
-from virus_spread import create_empty_grid
-from virus_spread import random_contamination
-from virus_spread import init_grid
-from virus_spread import grid_to_string
-from virus_spread import find_contaminated_people
-from virus_spread import contaminate_people
-from virus_spread import read_mortality_rate
-from virus_spread import read_contamination_rate
-from virus_spread import read_mortality_time
-from virus_spread import check_there_is_one_sick
-from virus_spread import check_dead
-from virus_spread import destiny
-from virus_spread import create_destiny_grid
-from virus_spread import final_stats
-from virus_spread import end_message_all_death
-from virus_spread import end_message
-from virus_spread import end_message_no_sick
+from MVP import create_grid, create_empty_grid, random_contamination, init_grid, grid_to_string, find_contaminated_people
+from MVP import contaminate_people, read_mortality_rate, read_contamination_rate, read_mortality_time
+from MVP import check_there_is_one_sick, check_dead, destiny, create_destiny_grid, final_stats
 
 def test_create_grid():
     grid = create_grid()
@@ -180,76 +165,13 @@ def test_final_stats():
         ['~', ' ', '~']
     ]
     expected_output = (
-        "The total number of people who have been infected is: 5\n"
-        "The total number of people who have been healed is: 3\n"
-        "The total number of people who have died due to the disease is: 2\n"
+        "The total number of people who have been infected is: 5.\n"
+        "The total number of people who have been healed is: 3.\n"
+        "The total number of people who have died due to the disease is: 2.\n"
         "4 people have never been contaminated.\n"
     )
-    with StringIO() as buf, redirect_stdout(buf):
-        final_stats(grid)
-        output = buf.getvalue()
-    assert output == expected_output
+    result = final_stats(grid)    
+    assert result == expected_output
 
-def test_end_message_all_death():
-    grid = [[' ', ' ', ' '], [' ', ' ', ' '], [' ', ' ', ' ']]
-    time_period = 48
-    expected_output = (
-       "The virus killed everyone! RIP\n"
-       "The total number of people who have been infected is: 9\n"
-       "No one was healed.\n"
-       "The total number of people who have died due to the disease is: 9\n"
-       "Everyone has been contaminated.\n"
-       "The simulation has stopped after 48 hours.\n"
-    )
-    with StringIO() as buf, redirect_stdout(buf):
-        end_message_all_death(grid, time_period)
-        output = buf.getvalue()
-    assert output == expected_output
- 
-def test_end_message():
-    grid = [
-        ['o', '~', ' '],
-        ['o', 'o', 'o'],
-        ['~', ' ', '~']
-    ]
-    time_period = 2
-    expected_output = (
-        " o ~  \n"
-        " o o o\n"
-        " ~   ~\n"
-        "\n"
-        "The total number of people who have been infected is: 5\n"
-        "The total number of people who have been healed is: 3\n"
-        "The total number of people who have died due to the disease is: 2\n"
-        "4 people have never been contaminated.\n"
-        "The simulation has stopped after 2 hours.\n" 
-    )
-    with StringIO() as buf, redirect_stdout(buf):
-        end_message(grid, time_period)
-        output = buf.getvalue()
-    assert expected_output == output
 
-def test_end_message_no_sick():
-    grid = [
-        ['o', '~', ' '],
-        ['o', 'o', 'o'],
-        ['~', ' ', '~']
-    ]
-    time_period = 2
-    expected_output = (
-        " o ~  \n"
-        " o o o\n"
-        " ~   ~\n"
-        "\n"
-        "No one is sick! The simulation is over!\n"
-        "The total number of people who have been infected is: 5\n"
-        "The total number of people who have been healed is: 3\n"
-        "The total number of people who have died due to the disease is: 2\n"
-        "4 people have never been contaminated.\n"
-        "The simulation has stopped after 2 hours.\n"
-    )
-    with StringIO() as buf, redirect_stdout(buf):
-        end_message_no_sick(grid, time_period)
-        output = buf.getvalue()
-    print(f"Actual Output:\n{output}")
-    assert expected_output == output
+

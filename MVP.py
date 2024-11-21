@@ -71,12 +71,6 @@ def contaminate_people(grid, contamination_rate):
                 grid[x][y+1] = 'x'
     return grid
 
-
-def multiple_contamination(contamination_rate):
-    grid = init_grid()   
-    for i in range (0, 2):
-        grid = contaminate_people(grid, contamination_rate)
-    return grid
 #Feature 2
 
 #Ask the user for the input of the mortality rate 
@@ -148,18 +142,18 @@ def check_dead(grid):
 def destiny(mortality_rate):      
     return rd.uniform(0,100) < mortality_rate    # probability of dying
 
-
 def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate):
     time_of_death = (time_period + mortality_time)
     time_of_heal = - (time_period + mortality_time)
     for row_nb in range (0,len(destiny_grid)):
         for column_nb in range (0,len(destiny_grid[0])):
             if grid[row_nb][column_nb] == 'x' and destiny_grid[row_nb][column_nb] == ' ': # only for those who juste became sick
-                if destiny(row_nb, column_nb, grid, mortality_rate) == True:
+                if destiny(mortality_rate) == True:
                     destiny_grid[row_nb][column_nb] = time_of_death          # fix a time at which the infected will die ( in a certain time = mortality_time)
-                elif destiny(row_nb, column_nb, grid, mortality_rate) == False:
+                elif destiny(mortality_rate) == False:
                     destiny_grid[row_nb][column_nb] = time_of_heal       # instead of dying like above, the infected will be healed at the end of the mortality time (an approximation of when they should heal approximately)
     return destiny_grid
+
 def final_stats(grid):
     nb_dead = sum(row.count(' ') for row in grid)
     nb_healed = sum(row.count('~') for row in grid)
@@ -197,7 +191,7 @@ def final_simulation():
     contamination_rate = read_contamination_rate()
     mortality_time = read_mortality_time()
     time_period = 0
-    
+    print(grid_to_string(grid))
     while check_there_is_one_sick(grid):       #until the maximum time is reached or no one is sick anymore
         grid = contaminate_people(grid,contamination_rate)
         print(grid_to_string(grid))
@@ -218,6 +212,6 @@ def final_simulation():
     if check_dead(grid):
         print("The virus killed everyone! RIP")
     if not check_there_is_one_sick(grid):
-        print("No one is sick! The simulation is over!")
+        print("No one is sick anymore! The simulation is over!")
     print(final_stats(grid))
-final_simulation()
+
