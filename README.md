@@ -28,7 +28,7 @@ Once the user has entered the data, our program will modelize a pandemic that fo
 - <img src="greendot.jpeg" alt="drawing" width="20"/> : **healthy** people
 - <img src="reddot.jpeg" alt="drawing" width="20"/> : **sick** people 
 - <img src="bluedot.png" alt="drawing" width="20"/> : **recovered** people
-- $~~~~$ : **dead** people
+- $~~~~~$ : **dead** people
 
 ##### 2. Emoji mode 🙂
 - `👤` : **healthy** people
