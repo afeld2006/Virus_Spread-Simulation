@@ -46,6 +46,6 @@ Once the user has entered the data, our program will modelize a pandemic that fo
 
 Our **minimum viable product** was to represent the simulation in the user's terminal using an 'o' for a **healthy** person, an 'x' for a **sick** one, a '~' for a **recovered** person, and an empty space for a **dead** one. The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **length** of the sickness. 
 
-## 🚀 BEYONG THE MVP 🚀
+## 🚀 BEYOND THE MVP 🚀
 
 Once we were finished with the MVP, we decided to go further and add an interface using `tkinter`. We created the **color theme** and the **emoji theme**, as well as a display showing the pandemic's **statistics** on the population sample, with **graphs** for exemple. 
