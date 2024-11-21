@@ -186,7 +186,7 @@ def display_grid_with_dynamic_updates(grid, contamination_rate, mortality_rate, 
                 if cell == 'x':
                     canvas.create_text((x1 + x2) / 2, (y1 + y2) / 2, text="🦠", font=("Arial", int(cell_size / 1.1)))
                 elif cell == ' ':
-                    canvas.create_text((x1 + x2) / 2, (y1 + y2) / 2, text=" ", font=("Arial", int(cell_size / 1.1)))
+                    canvas.create_text((x1 + x2) / 2, (y1 + y2) / 2, text="💀", font=("Arial", int(cell_size / 1.1)))
                 elif cell == '~':
                     canvas.create_text((x1 + x2) / 2, (y1 + y2) / 2, text="😊", font=("Arial", int(cell_size / 1.1)))
                 else:
