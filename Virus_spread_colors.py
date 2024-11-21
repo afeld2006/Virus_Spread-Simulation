@@ -3,7 +3,7 @@ import time
 import tkinter as tk
 
 
-# Create a grid of 1500 healthy people
+# Create a grid of 2500 healthy people
 def create_grid():
     grid = []
     for i in range(50):
@@ -266,3 +266,4 @@ def final_simulation():
 
 # Run the simulation
 final_simulation()
+

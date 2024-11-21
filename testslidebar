@@ -1,0 +1,128 @@
+import tkinter as tk
+from Virus_spread_colors import *
+
+def enhanced_simulation():
+    root = tk.Tk()
+    root.title("Pandemic Simulation - Enhanced Controls")
+
+    # Variables to store parameters
+    mortality_rate = tk.DoubleVar(value=50)
+    contamination_rate = tk.DoubleVar(value=50)
+    mortality_time = tk.IntVar(value=10)
+
+    # Variables for controlling the simulation
+    is_running = tk.BooleanVar(value=False)
+    time_period = tk.IntVar(value=0)
+
+    # Create the initial grid
+    grid = init_grid()
+    destiny_grid = create_empty_grid()
+
+    # Canvas dimensions
+    cell_size = 15
+    grid_width = len(grid[0])
+    grid_height = len(grid)
+    canvas_width = cell_size * grid_width
+    canvas_height = cell_size * grid_height
+
+    # Create a canvas to display the simulation
+    canvas = tk.Canvas(root, width=canvas_width, height=canvas_height, bg="white")
+    canvas.grid(row=0, column=0, padx=10, pady=10, rowspan=6)
+
+    # Control panel for sliders and buttons
+    control_panel = tk.Frame(root)
+    control_panel.grid(row=0, column=1, padx=10, pady=10, sticky="n")
+
+    # Sliders for parameters
+    tk.Label(control_panel, text="Mortality Rate (%)", font=("Arial", 12)).pack(pady=5)
+    tk.Scale(control_panel, from_=1, to=100, resolution=1, orient='horizontal', variable=mortality_rate).pack(pady=5)
+
+    tk.Label(control_panel, text="Contamination Rate (%)", font=("Arial", 12)).pack(pady=5)
+    tk.Scale(control_panel, from_=1, to=100, resolution=1, orient='horizontal', variable=contamination_rate).pack(pady=5)
+
+    tk.Label(control_panel, text="Mortality Time (hours)", font=("Arial", 12)).pack(pady=5)
+    tk.Scale(control_panel, from_=1, to=100, resolution=1, orient='horizontal', variable=mortality_time).pack(pady=5)
+
+    # Functions for buttons
+    def start_simulation():
+        if not is_running.get():
+            is_running.set(True)
+            update_simulation()
+
+    def pause_simulation():
+        is_running.set(False)
+
+    def reset_simulation():
+        nonlocal grid, destiny_grid
+        grid = init_grid()
+        destiny_grid = create_empty_grid()
+        time_period.set(0)
+        is_running.set(False)
+        draw_grid()
+
+    # Draw the grid
+    def draw_grid():
+        canvas.delete("all")
+        colors = {"o": "#c1f5a6", "x": "#f5a6b5", "~": "#a6d9f5", " ": "white"}
+        for i, row in enumerate(grid):
+            for j, cell in enumerate(row):
+                x1, y1 = j * cell_size, i * cell_size
+                x2, y2 = x1 + cell_size, y1 + cell_size
+                canvas.create_oval(x1, y1, x2, y2, fill=colors[cell])
+
+    # Update the simulation
+    def update_simulation():
+        nonlocal grid, destiny_grid
+        if not is_running.get():
+            return
+
+        # Apply contamination
+        grid = contaminate_people(grid, contamination_rate.get())
+
+        # Update destiny grid
+        destiny_grid = create_destiny_grid(destiny_grid, grid, time_period.get(), mortality_time.get(), mortality_rate.get())
+
+        # Apply effects of destiny (death or healing)
+        for row_nb in range(len(grid)):
+            for column_nb in range(len(grid[0])):
+                if destiny_grid[row_nb][column_nb] == time_period.get():
+                    grid[row_nb][column_nb] = ' '  # Dead
+                if destiny_grid[row_nb][column_nb] == -time_period.get():
+                    grid[row_nb][column_nb] = '~'  # Healed
+
+        # Check end conditions
+        if check_dead(grid):
+            display_end_message("The virus killed everyone! RIP")
+            return
+        if not check_there_is_one_sick(grid):
+            display_end_message("No one is sick! The simulation is over!")
+            return
+
+        # Increment time period
+        time_period.set(time_period.get() + 1)
+
+        # Draw the updated grid
+        draw_grid()
+
+        # Schedule next update
+        root.after(100, update_simulation)
+
+    # Display the end message
+    def display_end_message(message):
+        canvas.delete("all")
+        canvas.create_text(canvas_width // 2, canvas_height // 2, text=message, font=("Arial", 16), fill="black")
+        is_running.set(False)
+
+    # Buttons for controls
+    tk.Button(control_panel, text="Start", font=("Arial", 14), command=start_simulation).pack(pady=10)
+    tk.Button(control_panel, text="Pause", font=("Arial", 14), command=pause_simulation).pack(pady=10)
+    tk.Button(control_panel, text="Reset", font=("Arial", 14), command=reset_simulation).pack(pady=10)
+
+    # Draw the initial grid
+    draw_grid()
+
+    # Run the Tkinter event loop
+    root.mainloop()
+
+# Run the enhanced simulation
+enhanced_simulation()
