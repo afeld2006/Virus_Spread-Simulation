@@ -31,7 +31,7 @@ Our **minimum viable product** was to represent the simulation in the user's ter
 - '~' for a **recovered** person,  
 - '$~~$' for a **dead** one.   
 
-The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **length** of the sickness. Here is how you can access it:
+The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **duration** of the sickness. Here is how you can access it:
 
 👉 **Check** you have both python and git installed and configured. 
 
