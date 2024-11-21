@@ -6,7 +6,7 @@
 For the second coding week, our group has chosen to modelize a virus spread. This simulation asks the user for inputs such as:
 - The **mortality** rate of the virus, as a percentage,
 - The **contamination** rate of the virus, also as a percentage,
-- The **length** of the sickness, in days.
+- The **length** of the sickness, in days.   
 Once the user has entered the data, our program will modelize a pandemic that follows it.
 
 ## 👥 GROUP MEMBERS 👥
