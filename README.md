@@ -33,7 +33,7 @@ Once the user has entered the data, our program will modelize a pandemic that fo
 - `👤` : **healthy** people
 - `🦠` : **sick** people 
 - `😊` : **recovered** people
-- `  ` : **dead** people
+- `💀` : **dead** people
 
 ## 💡 HOW TO LAUNCH THE SIMULATION 💡
 
