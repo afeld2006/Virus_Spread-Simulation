@@ -214,4 +214,4 @@ def final_simulation():
     if not check_there_is_one_sick(grid):
         print("No one is sick anymore! The simulation is over!")
     print(final_stats(grid))
-
+final_simulation()
