@@ -38,19 +38,30 @@ Once the user has entered the data, our program will modelize a pandemic that fo
 
 ## 💡 HOW TO LAUNCH THE SIMULATION 💡
 
+Here is how you can access our project!
+
+### 🎯 GOING TO OUR MVP 🎯
+
+Our **minimum viable product** was to represent the simulation in the user's terminal using an 'o' for a **healthy** person, an 'x' for a **sick** one, a '~' for a **recovered** person, and an empty space for a **dead** one. The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **length** of the sickness. Here is how you can access it:
+
 👉 **Open** a new terminal on your computer.    
 
 👉 **Clone** our main branch with SSH using the following command:   
 `git clone git@gitlab-student.centralesupelec.fr:lucile.mehu/virus_spreading_simulation.git`   
 
-👉 **Go** to the directory: `cd Virus_spreading_simulation\` and then the file: `python3 virus_spread.py`      
+👉 **Go** to the directory: `cd Virus_spreading_simulation\` and then the file: `python3 mvp/MVP.py`   
 
 👉 **Enter** the desired input and watch the simulation!
 
-## 🎯 OUR MVP 🎯
+### 🚀 BEYOND THE MVP 🚀
 
-Our **minimum viable product** was to represent the simulation in the user's terminal using an 'o' for a **healthy** person, an 'x' for a **sick** one, a '~' for a **recovered** person, and an empty space for a **dead** one. The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **length** of the sickness. 
+Once we were finished with the MVP, we decided to go further and add an interface using `tkinter`. We created the **color theme** and the **emoji theme**, as well as a display showing the pandemic's **statistics** on the population sample, with **graphs** for exemple. Here is how you can access it:   
 
-## 🚀 BEYOND THE MVP 🚀
+👉 **Open** a new terminal on your computer.    
 
-Once we were finished with the MVP, we decided to go further and add an interface using `tkinter`. We created the **color theme** and the **emoji theme**, as well as a display showing the pandemic's **statistics** on the population sample, with **graphs** for exemple. 
+👉 **Clone** our main branch with SSH using the following command:   
+`git clone git@gitlab-student.centralesupelec.fr:lucile.mehu/virus_spreading_simulation.git`   
+
+👉 **Go** to the directory: `cd Virus_spreading_simulation\` and then the file: `python3 main/Virus_spread.py`   
+
+👉 **Enter** the desired input and watch the simulation!
