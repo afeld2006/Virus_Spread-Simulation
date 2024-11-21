@@ -145,12 +145,8 @@ def check_dead(grid):
         return False
 
 #Once someone is sick, he dies or recovers, choose his destiny/future
-def destiny(x, y, grid, mortality_rate):      
-    if grid[x][y] == 'x':
-        if rd.uniform(0,100) < mortality_rate:      # probability of dying
-            return True         # he will die
-        else:
-            return False        # he will heal
+def destiny(mortality_rate):      
+    return rd.uniform(0,100) < mortality_rate    # probability of dying
 
 
 def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate):
@@ -163,8 +159,6 @@ def create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortali
                     destiny_grid[row_nb][column_nb] = time_of_death          # fix a time at which the infected will die ( in a certain time = mortality_time)
                 elif destiny(row_nb, column_nb, grid, mortality_rate) == False:
                     destiny_grid[row_nb][column_nb] = time_of_heal       # instead of dying like above, the infected will be healed at the end of the mortality time (an approximation of when they should heal approximately)
-                else:
-                    destiny_grid[row_nb][column_nb] = ' '
     return destiny_grid
 def final_stats(grid):
     nb_dead = sum(row.count(' ') for row in grid)
