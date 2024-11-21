@@ -454,4 +454,4 @@ def final_simulation(contamination_rate, mortality_rate, mortality_time):
     window.after(update_delay,update_grid)
     
 # Run the simulation
-# main_menu()
+main_menu()

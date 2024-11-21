@@ -75,11 +75,15 @@ We later added a display showing the pandemic's **statistics** on the population
 
 👉 **Go** to the main branch: `git checkout main`
 
-👉 **Run** the MVP using the command: `python3 Virus_spread.py` if you have a MAC and `python Virus_spread.py` if not. 
+👉 **Run** beyond the MVP using the command: `python3 virus_spread_colors.py` if you have a MAC and `python virus_spread_colors.py` if not. If you want the simulation to run with emojis, run `virus_spread_emoji.py` instead of `virus_spread_colors.py`
 
 👉 **Enter** the desired input and watch the simulation!
 
 ## 💯 TEST COVERAGE 💯
+
+For the MVP, we tested the functions using pytest and our test covergage was of 78%.
+
+Beyond the MVP, we created an interface and other functions that we couldn't test. The test coverage then became 48%.
 
 <img src="thumbnail_image001.png" alt="testcoverage" width="2000"/>
 
