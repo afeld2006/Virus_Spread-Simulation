@@ -3,13 +3,13 @@ from unittest.mock import patch
 
 #Feature 1
 
-from virus_spread import create_grid
-from virus_spread import create_empty_grid
-from virus_spread import random_contamination
-from virus_spread import init_grid
-from virus_spread import grid_to_string
-from virus_spread import find_contaminated_people
-from virus_spread import contaminate_people
+from virus_spread_colors import create_grid
+from virus_spread_colors import create_empty_grid
+from virus_spread_colors import random_contamination
+from virus_spread_colors import init_grid
+from virus_spread_colors import grid_to_string
+from virus_spread_colors import find_contaminated_people
+from virus_spread_colors import contaminate_people
 
 def test_create_grid():
     grid = create_grid()
