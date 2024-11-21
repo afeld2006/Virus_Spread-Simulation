@@ -275,16 +275,16 @@ def main_menu():
     window.title("Pandemic Simulation Settings")
 
     # Variables for sliders
-    contamination_rate = tk.DoubleVar(value=50)  # Default to 50%
-    mortality_rate = tk.DoubleVar(value=50)     # Default to 50%
-    mortality_time = tk.IntVar(value=5)        # Default to 10 days
+    contamination_rate = tk.DoubleVar(value=37)  # Default to 37%
+    mortality_rate = tk.DoubleVar(value=29)     # Default to 29%
+    mortality_time = tk.IntVar(value=2)        # Default to  days
 
     # Create sliders and labels
     tk.Label(window, text="Contamination Rate (%)").pack()
-    tk.Scale(window, from_=1, to=100, orient=tk.HORIZONTAL, variable=contamination_rate).pack()
+    tk.Scale(window, from_=0, to=100, orient=tk.HORIZONTAL, variable=contamination_rate).pack()
 
     tk.Label(window, text="Mortality Rate (%)").pack()
-    tk.Scale(window, from_=1, to=100, orient=tk.HORIZONTAL, variable=mortality_rate).pack()
+    tk.Scale(window, from_=0, to=100, orient=tk.HORIZONTAL, variable=mortality_rate).pack()
 
     tk.Label(window, text="Mortality Time (days)").pack()
     tk.Scale(window, from_=1, to=50, orient=tk.HORIZONTAL, variable=mortality_time).pack()
@@ -306,12 +306,10 @@ def main_menu():
     # Start the Tkinter event loop
     window.mainloop()
 
-def final_simulation(contamination_rate, mortality_rate, mortality_time):
+def final_simulation(contamination_rate, mortality_rate, mortality_time):        
     # Define update delay (the time we will wait for the user to see the current state of the spread before updating it) and tracking variables
     update_delay = 105  # in milliseconds
     time_period = 0     # initiate the time at 0
-    
-
    
    # Canvas dimensions
     grid = init_grid()  # initial grid
@@ -321,7 +319,7 @@ def final_simulation(contamination_rate, mortality_rate, mortality_time):
     canvas_width = cell_size * grid_width
     canvas_height = cell_size * grid_height
     
-# Set up the Tkinter window and frames
+    # Set up the Tkinter window and frames
     window = tk.Tk()
     window.title("Pandemic Simulation")
     
@@ -356,15 +354,39 @@ def final_simulation(contamination_rate, mortality_rate, mortality_time):
     message_canvas = tk.Canvas(message_frame, width=canvas_width, height=150, bg="white")
     message_canvas.pack()
     
+    # Create a frame for the buttons (bottom-right)
+    button_frame = tk.Frame(main_frame, bg="white")
+    button_frame.grid(row=1, column=2, padx=10, pady=10, sticky="se")
+
+    # Create pause and resume buttons
+    def toggle_pause():
+        if is_paused[0]:
+            is_paused[0] = False
+            pause_button.config(state="normal")  # Enable the pause button
+            resume_button.config(state="disabled")  # Disable the resume button
+        else:
+            is_paused[0] = True
+            pause_button.config(state="disabled")  # Disable the pause button
+            resume_button.config(state="normal")  # Enable the resume button
+
+    # Pause button
+    pause_button = tk.Button(button_frame, text="Pause", command=toggle_pause)
+    pause_button.pack(side="left", padx=5)
+
+    # Resume button (initially disabled)
+    resume_button = tk.Button(button_frame, text="Resume", command=toggle_pause, state="disabled")
+    resume_button.pack(side="left", padx=5)
+
     # Configure column weights for layout management
     # main_frame.grid_columnconfigure(0, weight=1)  # Left side (empty for now)
     main_frame.grid_columnconfigure(0, weight=3)  # Grid in the center
     main_frame.grid_columnconfigure(1, weight=2)  # Graph on the right
     main_frame.grid_rowconfigure(0, weight=1)  # Row for the grid and graph
     main_frame.grid_rowconfigure(1, weight=0)  # Row for the end message
-    
+
     # This ensures that the message appears just below the grid and does not stretch out.
     destiny_grid = create_empty_grid()
+    is_paused = [False]
     
     #Define the data at the beginning for  the graphs:
     nb_deaths = []
@@ -374,8 +396,16 @@ def final_simulation(contamination_rate, mortality_rate, mortality_time):
     colors = {'o': "#c1f5a6", 'x': "#f5a6b5", '~': "#a6d9f5", ' ': "white"}
     time_period += 1
     # update grid at each iteration
+    
+    
     def update_grid():
         nonlocal grid, destiny_grid, update_delay, time_period
+    
+        if is_paused[0]:
+            window.after(update_delay, update_grid)
+            return
+
+
         grid = contaminate_people(grid,contamination_rate)  # apply contamination
             
         destiny_grid = create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate) # update destiny grid
@@ -409,8 +439,15 @@ def final_simulation(contamination_rate, mortality_rate, mortality_time):
             choose_and_display_end_message(grid, time_period, message_canvas)
             
     window.after(update_delay,update_grid)
-    window.mainloop()
-    return
-
+    
 # Run the simulation
+def destroy_all_tk_windows():
+    """
+    Safely destroys all Tkinter windows currently open on the computer.
+    """
+    if tk._default_root is not None:  # Check if there is a root window
+        for window in list(tk._default_root.children.values()):  # Iterate over child windows
+            window.destroy()
+        tk._default_root.destroy()  # Destroy the main root window
+destroy_all_tk_windows()
 main_menu()
