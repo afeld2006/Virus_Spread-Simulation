@@ -25,7 +25,13 @@ Here is how you can access our project!
 
 ### 🎯 GOING TO OUR MVP 🎯
 
-Our **minimum viable product** was to represent the simulation in the user's terminal using an 'o' for a **healthy** person, an 'x' for a **sick** one, a '~' for a **recovered** person, and an empty space for a **dead** one. The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **length** of the sickness. Here is how you can access it:
+Our **minimum viable product** was to represent the simulation in the user's terminal using:
+- 'o' for a **healthy** person,
+- 'x' for a **sick** one,
+- '~' for a **recovered** person,  
+- '$~~$' for a **dead** one.   
+
+The population sample was of **2500** people, and the three inputs were the **mortality** rate, the **contamination** rate and the **length** of the sickness. Here is how you can access it:
 
 👉 **Check** you have both python and git installed and configured. 
 
