@@ -97,10 +97,10 @@ def test_contaminate_people():
     assert result == expected_grid
     
     
-#Feature 2
-from virus_spread import read_mortality_rate
-from virus_spread import read_contamination_rate
-from virus_spread import read_mortality_time
+# Feature 2
+from virus_spread_colors import read_mortality_rate
+from virus_spread_colors import read_contamination_rate
+from virus_spread_colors import read_mortality_time
 
 def test_read_mortality_rate(): #The test mocks a valid input
     with patch('builtins.input', return_value="45.5"):
@@ -134,11 +134,11 @@ def test_read_mortality_time(): #The test mocks an invalid input
         
 #Feature 3
 
-from virus_spread import check_there_is_one_sick
-from virus_spread import check_dead
-from virus_spread import destiny
-from virus_spread import create_destiny_grid
-from virus_spread import final_simulation
+from virus_spread_colors import check_there_is_one_sick
+from virus_spread_colors import check_dead
+from virus_spread_colors import destiny
+from virus_spread_colors import create_destiny_grid
+from virus_spread_colors import final_simulation
 
 def test_check_there_is_one_sick():
     grid_sick = [['x', ' ', ' '], ['x', ' ', ' '], ['x', ' ', ' ']]

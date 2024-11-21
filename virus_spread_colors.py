@@ -95,35 +95,46 @@ def check_dead(grid):
                 count_dead += 1
     return count_dead == len(grid) * len(grid[0])
 
+#Ask the user for the input of the mortality rate 
 def read_mortality_rate():
     while True:
-        mortality_rate = input("Enter the mortality rate of the virus (a number between 1 and 100): ")
+        mortality_rate = input("Enter the mortality rate of the virus (a percentage between 0 and 100):")
         try:
             float(mortality_rate)
-            return float(mortality_rate)
+            if not 0 <= float(mortality_rate) <= 100:
+                print("Invalid entry, please enter a new number:")
+            else: 
+                return float(mortality_rate)
         except ValueError:
-            print("Invalid entry, please enter a new number")
+            print("Invalid entry, please enter a new number:")
 
 
-# Ask the user for the input of the contamination rate
+#Ask the user for the input of the contamination rate 
 def read_contamination_rate():
     while True:
-        contamination_rate = input("Enter the contamination rate of the virus (a number between 1 and 100): ")
+        contamination_rate = input("Enter the contamination rate of the virus (a percentage between 0 and 100):")
         try:
             float(contamination_rate)
-            return float(contamination_rate)
+            if not 0 <= float(contamination_rate) <= 100:
+                print("Invalid entry, please enter a new number:")
+            else: 
+                return float(contamination_rate)
         except ValueError:
-            print("Invalid entry, please enter a new number")
+            print("Invalid entry, please enter a new number:")
+                
 
-
-# Ask the user for the mortality time
+#Ask the user for the mortality time 
 def read_mortality_time():
     while True:
-        mortality_time = input("Enter the mortality time of the virus (a number between 1 and 100): ")
-        if mortality_time.isdigit():
-            return int(mortality_time)
-        else:
-            print("Invalid entry, please enter a new number")
+        mortality_time = input("Enter how long (in days) it takes to die/heal from the virus (a positive integer):")
+        try:
+            int(mortality_time)
+            if not 0 <= int(mortality_time):
+                print("Invalid entry, please enter a new number:")
+            else: 
+                return int(mortality_time)
+        except ValueError:
+            print("Invalid entry, please enter a new number:")
 
 # Decide whether a person dies or heals
 def destiny(mortality_rate):
@@ -181,7 +192,7 @@ def final_stats(grid):
         stats_message += "Everyone has been contaminated.\n"
     return stats_message
 
-def choose_and_display_end_message(grid, time_period, window, canvas):
+def choose_and_display_end_message(grid, time_period, message_canvas):
     if check_dead(grid):
         message = (
         f"The virus killed everyone! RIP.\n" 
@@ -190,12 +201,10 @@ def choose_and_display_end_message(grid, time_period, window, canvas):
         )
     else:
         message = (
-        f"No one is sick! The simulation is over!\n" 
+        f"No one is sick anymore! The simulation is over!\n" 
         f"{final_stats(grid)}" 
         f"The simulation has stopped after " f"{time_period}" f" days."
         )
-    message_canvas = tk.Canvas(window, width=canvas.winfo_width(), height=150, bg="white")
-    message_canvas.pack(side="bottom")  # Place the canvas for the message below the simulation canvas
     message_canvas.create_text(10, 10, text=message, font=("Helvetica", 12), fill="black", anchor="nw")
 
 def update_deaths_over_time(nb_deaths, grid):
@@ -222,34 +231,85 @@ def update_non_contaminated_people_over_time(nb_non_contaminated_people, grid):
                 non_contaminated_people += 1
     nb_non_contaminated_people.append(non_contaminated_people)
 
-def display_death_graph(nb_deaths, canvas):
+def display_all_graph(nb_deaths, nb_non_contaminated_people, nb_healed, canvas, graph_frame):
     for widget in canvas.winfo_children():
         widget.destroy()
     x = [i for i in range(1,len(nb_deaths)+1)]
-    
+
     fig, ax = plt.subplots(figsize=(3, 3))  # Adjust the size as needed
-    ax.plot(x, nb_deaths, label="Number of deaths", color="blue")  # Line plot
-    
+    ax.plot(x, nb_deaths, label="Number of deaths", color="black")  # Line plot
+    ax.plot(x,nb_non_contaminated_people, label = " Number of non contaminated people", color = "#c1f5a6")
+    ax.plot(x, nb_healed, label = "Number of healed people", color ="#a6d9f5")
     # Add labels and title
-    ax.set_title("Deaths Over Time")
+    ax.set_title("Deaths, People healed and \n Number of non-contaminated \n People Over Time")
     ax.set_xlabel("Time (in days)")
-    ax.set_ylabel("Number of Deaths")
-        
+    ax.set_ylabel("Number of People")
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.15), shadow=True, ncol=3)
+    
+    # Adjust layout to prevent clipping of the legend
+    fig.tight_layout(rect=[0, 0, 1, 0.9])  # Adjust the figure to make room for the legend
+
     # Addd the plot to the Tkinter window 
     graph_canvas = FigureCanvasTkAgg(fig, master=canvas)
     graph_canvas.draw()  # Render the plot
     graph_canvas.get_tk_widget().pack(side="top", fill="both", expand=True)  # Add the graph_canvas widget into the canvas area
     
+def setup_legend(graph_frame):
+    # Create a canvas for the legend under the graph
+    legend_canvas = tk.Canvas(graph_frame, bg="white", height=50)
+    legend_canvas.pack(side="bottom", fill="x")
+    
+    # Define the legend text
+    legend_text = (
+        "Number of deaths | black\n"
+        "Number of healed people | blue\n"
+        "Number of non-contaminated people | green\n"
+    )
+    
+    # Add the legend text to the legend_canvas
+    legend_canvas.create_text(10, 10, text=legend_text, font=("Helvetica", 10), anchor="nw")
 
-def final_simulation():
+def main_menu():
+    # Initialize Tkinter window
+    window = tk.Tk()
+    window.title("Pandemic Simulation Settings")
+
+    # Variables for sliders
+    contamination_rate = tk.DoubleVar(value=37)  # Default to 37%
+    mortality_rate = tk.DoubleVar(value=29)     # Default to 29%
+    mortality_time = tk.IntVar(value=2)        # Default to  days
+
+    # Create sliders and labels
+    tk.Label(window, text="Contamination Rate (%)").pack()
+    tk.Scale(window, from_=0, to=100, orient=tk.HORIZONTAL, variable=contamination_rate).pack()
+
+    tk.Label(window, text="Mortality Rate (%)").pack()
+    tk.Scale(window, from_=0, to=100, orient=tk.HORIZONTAL, variable=mortality_rate).pack()
+
+    tk.Label(window, text="Mortality Time (days)").pack()
+    tk.Scale(window, from_=1, to=50, orient=tk.HORIZONTAL, variable=mortality_time).pack()
+
+# Function to start the simulation
+    def start_simulation():
+        # Close the settings window
+        window.destroy()
+        # Call final_simulation with the chosen parameters
+        final_simulation(
+            contamination_rate.get(),
+            mortality_rate.get(),
+            mortality_time.get()
+        )
+
+    # Start button
+    tk.Button(window, text="Start Simulation", command=start_simulation).pack()
+
+    # Start the Tkinter event loop
+    window.mainloop()
+
+def final_simulation(contamination_rate, mortality_rate, mortality_time):        
     # Define update delay (the time we will wait for the user to see the current state of the spread before updating it) and tracking variables
     update_delay = 105  # in milliseconds
     time_period = 0     # initiate the time at 0
-    
-    # ask the user for the three inputs in order to simulate the disease of his choice
-    mortality_rate = read_mortality_rate()
-    contamination_rate = read_contamination_rate()
-    mortality_time = read_mortality_time()
    
    # Canvas dimensions
     grid = init_grid()  # initial grid
@@ -262,29 +322,77 @@ def final_simulation():
     # Set up the Tkinter window and frames
     window = tk.Tk()
     window.title("Pandemic Simulation")
+    
+    # Create a main frame for the entire interface
+    main_frame = tk.Frame(window)
+    main_frame.pack(fill="both", expand=True)
 
-    # Create a frame for the simulation (left side)
-    left_frame = tk.Frame(window)
-    left_frame.pack(side="left", fill="both", expand=True)
+    # Create a frame for the graph (top right side)
+    graph_frame = tk.Frame(main_frame, width=500, height=400, bg="white")
+    graph_frame.grid(row=0, column=2, padx=0, pady=0, sticky="nsew")  # Place it in the top-right
 
-    # Create a frame for the graph (right side)
-    right_frame = tk.Frame(window)
-    right_frame.pack(side="right", fill="both", expand=True)
+    # Create a canvas for the graph
+    graph_canvas = tk.Canvas(graph_frame, bg="white")
+    graph_canvas.pack(fill="both", expand=True)
 
-    # Create a canvas for the simulation
-    simulation_canvas = tk.Canvas(left_frame, width=500, height=500, bg="white")
+    # Create a frame for the grid display (center)
+    grid_frame = tk.Frame(main_frame, width=canvas_width, height=canvas_height, bg="white")
+    grid_frame.grid(row=0, column=1, padx=0, pady=0, sticky="nsew")
+
+    # Create a canvas for the simulation grid
+    simulation_canvas = tk.Canvas(grid_frame, width=canvas_width, height=canvas_height, bg="white")
     simulation_canvas.pack()
+    
+    # Create the legend once
+    setup_legend(graph_frame)
 
-    # Add the simulation canvas to the left frame
-    graph_canvas = tk.Canvas(right_frame, width=canvas_width, height=canvas_height, bg="white")
-    graph_canvas.pack(side = "top")   #add the widget to the window
-    80
-    destiny_grid = create_empty_grid()     # originally the destiny grid is empty as no one is yet contaminated, thus no one has a destiny yet
+    # Create a frame for the end message (below the grid)
+    message_frame = tk.Frame(main_frame, bg="white")
+    message_frame.grid(row=1, column=1, padx=0, pady=0, sticky="nsew")
 
-    # Create a canvas in the upper left corner of specific dimensions
-    canvas = tk.Canvas(window, width=canvas_width, height=canvas_height, bg="white")    # bg = background
-    canvas.pack(side="top")
-    canvas.config(width=500,height=500)
+    # Create a canvas for the end message
+    message_canvas = tk.Canvas(message_frame, width=canvas_width, height=150, bg="white")
+    message_canvas.pack()
+    
+    # Create a frame for the buttons (bottom-right)
+    button_frame = tk.Frame(main_frame, bg="white")
+    button_frame.grid(row=1, column=2, padx=10, pady=10, sticky="se")
+
+    # Create pause and resume buttons
+    def toggle_pause():
+        if is_paused[0]:
+            is_paused[0] = False
+            pause_button.config(state="normal")  # Enable the pause button
+            resume_button.config(state="disabled")  # Disable the resume button
+        else:
+            is_paused[0] = True
+            pause_button.config(state="disabled")  # Disable the pause button
+            resume_button.config(state="normal")  # Enable the resume button
+
+    # Pause button
+    pause_button = tk.Button(button_frame, text="Pause", command=toggle_pause)
+    pause_button.pack(side="left", padx=5)
+
+    def restart_simulation():
+        window.destroy()
+        final_simulation(contamination_rate, mortality_rate, mortality_time)
+    
+    # Resume button (initially disabled)
+    resume_button = tk.Button(button_frame, text="Resume", command=toggle_pause, state="disabled")
+    resume_button.pack(side="left", padx=10)
+    restart_button = tk.Button(button_frame, text = "Restart", command=restart_simulation)
+    restart_button.pack(side="left", padx = 10)
+
+    # Configure column weights for layout management
+    # main_frame.grid_columnconfigure(0, weight=1)  # Left side (empty for now)
+    main_frame.grid_columnconfigure(0, weight=3)  # Grid in the center
+    main_frame.grid_columnconfigure(1, weight=2)  # Graph on the right
+    main_frame.grid_rowconfigure(0, weight=1)  # Row for the grid and graph
+    main_frame.grid_rowconfigure(1, weight=0)  # Row for the end message
+
+    # This ensures that the message appears just below the grid and does not stretch out.
+    destiny_grid = create_empty_grid()
+    is_paused = [False]
     
     #Define the data at the beginning for  the graphs:
     nb_deaths = []
@@ -294,8 +402,16 @@ def final_simulation():
     colors = {'o': "#c1f5a6", 'x': "#f5a6b5", '~': "#a6d9f5", ' ': "white"}
     time_period += 1
     # update grid at each iteration
+    
+    
     def update_grid():
         nonlocal grid, destiny_grid, update_delay, time_period
+    
+        if is_paused[0]:
+            window.after(update_delay, update_grid)
+            return
+
+
         grid = contaminate_people(grid,contamination_rate)  # apply contamination
             
         destiny_grid = create_destiny_grid(destiny_grid, grid, time_period, mortality_time, mortality_rate) # update destiny grid
@@ -305,29 +421,30 @@ def final_simulation():
                     grid[row_nb][column_nb] = ' '       # ' ' =  dead
                 if destiny_grid[row_nb][column_nb] == - time_period:
                     grid[row_nb][column_nb] = '~'       # '~' = healed (can't contaminate anymore)
+        
         # Clear the canvas for the next display of the spread of the disease
         simulation_canvas.delete("all")
         time_period += 1
         # update graphs 
         update_deaths_over_time(nb_deaths,grid)
-        display_death_graph(nb_deaths, graph_canvas)
+        update_non_contaminated_people_over_time(nb_non_contaminated_people,grid)
+        update_healed_over_time(nb_healed,grid)
+        display_all_graph(nb_deaths, nb_non_contaminated_people, nb_healed , graph_canvas, graph_frame)
         # Draw the updated grid in colors
         for i, row in enumerate(grid):
             for j, cell in enumerate(row):
                 x1, y1 = j * cell_size, i * cell_size   #j*cell_size = where the pixel start =x1, same logic for the other coordinates
                 x2, y2 = x1 + cell_size, y1 + cell_size
-                simulation_canvas.create_oval(x1, y1, x2, y2, fill=colors[cell])
-        
-
+                simulation_canvas.create_oval(x1, y1, x2, y2, fill=colors[cell], outline = "white")
         
         #check end conditions
         if check_there_is_one_sick(grid):
             window.after(update_delay, update_grid)  # Continue updating the grid after the update_delay of waiting time
         if not check_there_is_one_sick(grid):
             # Call the end message if the simulation is over
-            choose_and_display_end_message(grid, time_period, window, canvas)
+            choose_and_display_end_message(grid, time_period, message_canvas)
+            
     window.after(update_delay,update_grid)
-    window.mainloop()
     
 # Run the simulation
-final_simulation()
+# main_menu()
