@@ -77,6 +77,8 @@ We later added a display showing the pandemic's **statistics** on the population
 
 👉 **Run** beyond the MVP using the command: `python3 virus_spread_colors.py` if you have a MAC and `python virus_spread_colors.py` if not. If you want the simulation to run with emojis, run `virus_spread_emoji.py` instead of `virus_spread_colors.py`
 
+👉 **Restart** the simulation by using command q on MAC and control q on others. 
+
 👉 **Enter** the desired input and watch the simulation!
 
 ## 💯 TEST COVERAGE 💯
